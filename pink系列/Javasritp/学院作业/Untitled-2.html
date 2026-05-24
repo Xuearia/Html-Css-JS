@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>简易滑块验证码</title>
+    <style>
+        * {
+            padding: 0;
+            margin: 0;
+        }
+
+        h1 {
+            margin: 20px;
+            text-align: center;
+            font-size: 24px;
+            color: #333;
+        }
+
+        #drag {
+            width: 400px;
+            height: 300px;
+            margin: 20px auto;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+            padding: 10px;
+            box-sizing: border-box;
+        }
+
+        #image {
+            position: relative;
+            width: 380px;
+            height: 250px;
+            background-image: url(./images/背景1.png);
+            background-size: cover;
+            background-position: center;
+            border-radius: 4px;
+            overflow: hidden;
+        }
+
+        #image img {
+            position: absolute;
+            left: 0px;
+            top: 78px;
+            width: 150px;
+            /* 滑块图宽度，可根据实际调整 */
+            height: 120px;
+            /* 滑块图高度，可根据实际调整 */
+            border: 1px solid #ddd;
+            border-radius: 2px;
+            cursor: move;
+        }
+
+        #box {
+            position: relative;
+            width: 380px;
+            height: 40px;
+            line-height: 40px;
+            background: #f5f5f5;
+            margin-top: 10px;
+            border-radius: 20px;
+        }
+
+        #t1 {
+            position: absolute;
+            width: 40px;
+            height: 38px;
+            border: 1px solid #ddd;
+            line-height: 38px;
+            background: #fff;
+            z-index: 5;
+            cursor: move;
+            text-align: center;
+            color: #0D5DFC;
+            font-size: 18px;
+            border-radius: 20px;
+        }
+
+        #text {
+            position: absolute;
+            width: 100%;
+            text-align: center;
+            z-index: 2;
+            color: #666;
+            font-size: 14px;
+        }
+
+        #bg {
+            position: absolute;
+            height: 100%;
+            background: #0D5DFC;
+            z-index: 1;
+            border-radius: 20px;
+            width: 0;
+        }
+
+        
+    </style>
+</head>
+
+<body>
+    <h1>滑块验证码</h1>
+    <div id="drag">
+        <!-- 图片验证区 -->
+        <div id="image">
+            <img src="./images/滑块1.png" alt="滑块">
+        </div>
+        <!-- 滑块拖动区 -->
+        <div id="box">
+            <div id="t1">→</div>
+            <div id="text">请向右滑动完成验证</div>
+            <div id="bg"></div>
+        </div>
+    </div>
+
+    <script>
+        // 获取元素
+        const t1 = document.getElementById('t1');
+        const bg = document.getElementById('bg');
+        const box = document.getElementById('box');
+        const sliderImg = document.querySelector('#image img');
+        const text = document.getElementById('text');
+
+        // 状态变量
+        let isDragging = false;
+        let startX = 0;
+        let boxWidth = box.offsetWidth;
+        let t1Width = t1.offsetWidth;
+        // 随机生成滑块目标位置（背景图缺口位置）
+        const targetX = 150 + Math.floor(Math.random() * 100); // 可根据背景图调整范围
+
+        // 初始化滑块图片位置（与目标位置对应）
+        sliderImg.style.left = targetX + 'px';
+
+        // 拖动开始
+        t1.addEventListener('mousedown', (e) => {
+            isDragging = true;
+            startX = e.clientX;
+            t1.style.transition = 'none';
+            bg.style.transition = 'none';
+            sliderImg.style.transition = 'none';
+            text.textContent = '请向右滑动完成验证';
+        });
+
+        // 拖动过程
+        document.addEventListener('mousemove', (e) => {
+            if (!isDragging) return;
+
+            // 计算拖动距离
+            let moveX = e.clientX - startX;
+            // 限制拖动范围（0到容器宽度-滑块宽度）
+            moveX = Math.max(0, Math.min(moveX, boxWidth - t1Width));
+
+            // 更新滑块、进度条、滑块图片位置
+            t1.style.left = moveX + 'px';
+            bg.style.width = moveX + t1Width + 'px';
+            sliderImg.style.left = moveX + 'px';
+        });
+
+        // 拖动结束（验证判断）
+        document.addEventListener('mouseup', () => {
+            if (!isDragging) return;
+            isDragging = false;
+
+            // 添加过渡动画
+            t1.style.transition = 'left 0.3s ease';
+            bg.style.transition = 'width 0.3s ease';
+            sliderImg.style.transition = 'left 0.3s ease';
+
+            // 获取最终拖动位置
+            const finalX = parseInt(t1.style.left) || 0;
+            // 验证容差（可调整，容差越小越严格）
+            const tolerance = 10;
+
+            // 判断验证结果
+            if (Math.abs(finalX - targetX) <= tolerance) {
+                // 验证成功
+                text.textContent = '验证成功！';
+                text.style.color = '#52C41A';
+                t1.style.background = '#52C41A';
+                t1.style.color = '#fff';
+                t1.style.cursor = 'default';
+                // 禁用再次拖动
+                t1.style.pointerEvents = 'none';
+            } else {
+                // 验证失败，重置位置
+                t1.style.left = '0';
+                bg.style.width = '0';
+                sliderImg.style.left = targetX + 'px';
+                text.textContent = '验证失败，请重试';
+                text.style.color = '#F5222D';
+            }
+        });
+
+        // 防止鼠标离开页面时状态异常
+        document.addEventListener('mouseleave', () => {
+            if (isDragging) {
+                isDragging = false;
+                t1.style.left = '0';
+                bg.style.width = '0';
+                sliderImg.style.left = targetX + 'px';
+            }
+        });
+    </script>
+</body>
+
+</html>

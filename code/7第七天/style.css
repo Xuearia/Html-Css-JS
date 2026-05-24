@@ -1,0 +1,706 @@
+/* 基础公共样式：清除默认样式 + 设置通用样式------------------------------------- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+li {
+    list-style: none;
+}
+
+body {
+    font: 14px/1.5 "Microsoft Yahei", "Hiragino Sans GB", "Heiti SC", "WenQuanYi Micro Hei", sans-serif;
+    color: #333;
+    /* 背景颜色 */
+    background-color: #f3f5f7;
+}
+
+a {
+    color: #333;
+    text-decoration: none;
+}
+
+/* 版心 */
+.wrapper {
+    margin: 0 auto;
+    width: 1200px;
+}
+
+/* 基础公共样式：清除默认样式 + 设置通用样式 -------------------------------------*/
+
+/* ---------头部样式开始-----------*/
+.header {
+    margin: 0 auto;
+    width: auto;
+    height: 100px;
+    background-color: #fff;
+}
+
+.header .wrapper {
+    padding-top: 29px;
+    display: flex;
+}
+
+/* 头部logo */
+.logo {
+    display: block;
+    width: 195px;
+    height: 41px;
+    background-image: url(./images/logo.png);
+    background-repeat: no-repeat;
+}
+
+.logo a {
+    /* 隐藏文字 */
+    font-size: 0;
+}
+
+/* 头部导航 */
+.nev {
+    margin-left: 105px;
+}
+
+.nev ul {
+    display: flex;
+}
+
+.nev ul li {
+    margin-right: 24px;
+}
+
+.nev ul li a {
+    padding: 6px 8px;
+    display: block;
+    font-size: 19px;
+    line-height: 27px;
+
+}
+
+/* .active 类选择器，表示默认选中的 */
+.nev li .active,
+.nev ul li a:hover {
+    border-bottom: 2px #00a4ff solid;
+    margin-bottom: 6px;
+}
+
+/* 搜索栏 */
+.search {
+    display: flex;
+    margin-left: 64px;
+    border: none;
+    width: 412px;
+    height: 40px;
+    background-color: #f3f5f7;
+    border-radius: 20px;
+    padding-left: 19px;
+}
+
+.search input {
+    border: 0;
+    flex: 1;
+    /* 设透明背景 */
+    background-color: transparent;
+    /* outline 去除焦点框 */
+    outline: none;
+}
+
+/* ::placeholder 选中就是 placeholder 属性文字样式*/
+.search input::placeholder {
+    font-weight: normal;
+    font-stretch: normal;
+    font-style: 14px;
+    line-height: 20px;
+    color: #999999;
+}
+
+.search a {
+    /* 侧轴居中对齐 */
+    align-self: center;
+    width: 16px;
+    height: 16px;
+    background-image: url(./images/search.png);
+    margin-right: 12px;
+}
+
+/* 用户中心 */
+.user {
+    align-self: center;
+    margin-left: 32px;
+}
+
+.user img {
+    margin-right: 7px;
+    vertical-align: middle;
+}
+
+.user span {
+    align-self: center;
+    font-size: 16px;
+    color: #666666;
+    line-height: 23px;
+
+}
+
+/* ---------头部样式结束-----------*/
+
+/* ---------banner样式开始---------*/
+
+.banner {
+    height: 420px;
+    background-size: cover;
+    background-position: center;
+    animation: changeBackground 10s infinite;
+}
+
+@keyframes changeBackground {
+    0% {
+        background-image: url('./images/widget-bannerA.jpg');
+    }
+
+    33.33% {
+        background-image: url('./images/widget-bannerB.jpg');
+    }
+
+    66.66% {
+        background-image: url('./images/widget-bannerC.jpg');
+    }
+
+    100% {
+        background-image: url('./images/widget-bannerA.jpg');
+    }
+}
+
+
+/* ---------------------------------------------------- */
+.banner .wrapper {
+    display: flex;
+    justify-content: space-between;
+    height: 420px;
+    /* background-image: url(./uploads/banner.png); */
+}
+
+/* left 导航栏 */
+.left {
+    background-color: rgb(0, 0, 0, 0.42);
+    padding: 3px 20px;
+    width: 191px;
+    height: 420px;
+}
+
+.left li {
+    height: 46px;
+    background: url(./images/right.png) no-repeat right center;
+}
+
+.left a {
+    line-height: 46px;
+    font-size: 16px;
+
+    color: #ffffff;
+}
+
+.banner .let li:hover {
+    background-image: url(./images/right-hover.png);
+    background-repeat: no-repeat;
+    color: #00a4ff;
+}
+
+.banner .left a:hover {
+    color: #00a4ff;
+}
+
+
+
+/* 课程表 */
+.banner .right {
+    margin-top: 60px;
+    width: 218px;
+    height: 305px;
+    background-color: #209dd5;
+    border-radius: 10px;
+}
+
+/* 课程表标题 */
+.banner .right h3 {
+    margin-left: 14px;
+    height: 48px;
+    line-height: 48px;
+    font-size: 15px;
+    color: #fff;
+    font-weight: 400;
+}
+
+.banner .right .content {
+    padding: 14px;
+    height: 257px;
+    background-color: #fff;
+    border-radius: 10px;
+}
+
+.banner .right dl {
+    margin-bottom: 12px;
+    /* 分隔线 */
+    border-bottom: 1px solid #e0e0e0;
+}
+
+/* 课程标题 */
+.banner .right dt {
+    margin-bottom: 8px;
+    font-size: 14px;
+    line-height: 20px;
+    font-weight: 700;
+}
+
+/* 课程内容 */
+.banner .right dd {
+    margin-bottom: 8px;
+    font-size: 12px;
+    line-height: 16px;
+}
+
+.banner .right dd span {
+    color: #00a4ff;
+}
+
+.banner .right dd strong {
+    color: #7d7d7d;
+    font-weight: 400;
+}
+
+/* 全部课程 */
+.banner .right a {
+    display: block;
+    width: 190px;
+    height: 32px;
+    background-color: #00a4ff;
+    border-radius: 15px;
+    font: 14px;
+    color: #ffffff;
+    text-align: center;
+    padding: 6px 67px;
+}
+
+/* ---------banner样式结束---------*/
+
+/* ---------精品推荐样式开始-------- */
+
+.recommend {
+    margin-top: 11px;
+    display: flex;
+    height: 60px;
+    padding: 0 20px;
+    background-color: #fff;
+    box-shadow: 0px 1px 2px 0px rgba(211, 211, 211, 0.5);
+    line-height: 60px;
+}
+
+.recommend h3 {
+    font-size: 18px;
+    color: #00a4ff;
+    font-weight: 400;
+}
+
+.recommend ul {
+    display: flex;
+
+    flex: 1;
+}
+
+.recommend ul li a {
+    padding: 0 24px;
+    font-size: 18px;
+    border-right: solid 1px #e0e0e0;
+}
+
+.recommend ul li:last-child a {
+    border-right: none;
+}
+
+.recommend .modify {
+    text-align: right;
+    font-size: 18px;
+    color: #00a4ff;
+    text-align: right;
+}
+
+.recommend ul li a:hover {
+    /* 渐变背景色 */
+    color: #00a4ff;
+    /* 改变文本颜色 */
+    transition: background 0.3s ease, color 0.3s ease;
+}
+
+/* ---------精品推荐样式结束-------- */
+
+/* ----------课程推荐开始-----------*/
+/* 精品课程推荐标题区域 */
+.course {
+    margin-top: 31px;
+    height: 601px;
+    /* border: 1px solid red; */
+}
+
+.course .top_head {
+    display: flex;
+    height: 45px;
+    line-height: 30px;
+}
+
+.course .top_head h4 {
+    font-size: 21px;
+    font-weight: normal;
+}
+
+.course .top_head a {
+    flex: 1;
+    text-align: right;
+    font-size: 14px;
+    color: #999999;
+}
+
+
+/* 课程内容区域 */
+.bottom_body {
+    width: 1200px;
+    height: 556px;
+
+}
+
+.bottom_body ul {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+}
+
+.bottom_body ul li {
+    background-color: #f9fafb;
+    width: 228px;
+    height: 271px;
+    /* 下间距14px */
+    margin-bottom: 14px;
+    /* border: 1px solid blue; */
+}
+
+.bottom_body ul li:hover {
+    background-color: #e1eaf4;
+    outline: 1px solid #007bff;
+    /* 改变背景颜色 */
+}
+
+.bottom_body ul img:hover {
+    outline: 3px solid #007bff;
+}
+
+/* 悬停h4 */
+.bottom_body h4:hover {
+    color: #007bff;
+}
+
+/* 点击后 */
+.bottom_body h4:active {
+    color: #ef9311;
+}
+
+.bottom_body .pic {
+    width: 22px;
+    height: 156px;
+}
+
+.bottom_body .text {
+    padding: 20px 20px 22px 20px;
+}
+
+/* 给h4一个内容范围限制着 防止字少无法撑开下方的p */
+.bottom_body .text .limit {
+    height: 40px;
+}
+
+.bottom_body .text p {
+    margin-top: 16px;
+    font-size: 14px;
+    color: #999999;
+}
+
+.bottom_body .text span {
+    font-family: PingFangSC-Regular;
+    color: #fa6400;
+}
+
+/* ----------课程推荐结束-----------*/
+
+/* ---------前端课程区域开始--------- */
+.html_box {
+    height: 431px;
+    margin-top: 32px;
+}
+
+/* 因为下面好几个课程模块都一样 所以用全局样式 过会儿下面课程模块直接调用 */
+.course_nav {
+    display: flex;
+    height: 45px;
+
+
+}
+
+.course_nav ul {
+    display: flex;
+    flex: 1;
+    text-align: center;
+    margin-left: 299px;
+
+}
+
+.course_nav ul li {
+    justify-content: space-around;
+    line-height: 30px;
+    margin-right: 60px;
+}
+
+.course ul li a {
+    font-size: 16px;
+}
+
+.course_nav h4 {
+    font-size: 21px;
+}
+
+/* 查看全部样式 */
+.course_nav .all {
+    text-align: right;
+    line-height: 30px;
+    font-size: 14px;
+    color: #999999;
+}
+
+/* 单行 */
+
+.html_box2 {
+    height: 316px;
+    margin-top: 32px;
+}
+
+.body_box {
+    width: 1198px;
+    height: 386px;
+
+}
+
+/* 前端 */
+.left_box {
+    display: flex;
+    align-content: space-between;
+
+    width: 228px;
+    height: 386px;
+
+}
+
+.top_box {
+
+    width: 957px;
+    height: 100px;
+
+}
+
+.bottom_box {
+
+    width: 957px;
+    height: 269px;
+
+}
+
+.body_box {
+    display: flex;
+    width: 1198px;
+    height: 386px;
+
+}
+
+.left_box_container {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    /* 使左侧盒子在顶部 */
+    align-items: flex-start;
+    /* 使左侧盒子在左侧 */
+    width: 228px;
+}
+
+.left_box {
+    width: 228px;
+    height: 386px;
+}
+
+.right_box_container {
+    display: flex;
+    margin-left: 15px;
+    flex-direction: column;
+    justify-content: space-between;
+    /* 使上部和下部盒子分别在顶部和底部 */
+    align-items: flex-end;
+    /* 使上部和下部盒子在右侧 */
+    width: 957px;
+}
+
+.top_box {
+    width: 955px;
+    height: 100px;
+}
+
+.bottom_box {
+    width: 955px;
+    height: 269px;
+
+}
+
+.right_box_container ul li:first-child {
+    padding-left: 0;
+}
+
+.right_box_container ul {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+}
+
+.course_nav a {
+font-weight:600;
+}
+
+.right_box_container ul li {
+    background-color: #f9fafb;
+
+    width: 228px;
+    height: 271px;
+    /* 下间距14px */
+    margin-bottom: 14px;
+    /* border: 1px solid blue; */
+}
+
+.right_box_container .pic {
+    width: 22px;
+    height: 156px;
+}
+
+.right_box_container .text {
+    padding: 20px 20px 22px 20px;
+}
+
+/* 给h4一个内容范围限制着 防止字少无法撑开下方的p */
+.right_box_container .text .limit {
+    height: 40px;
+}
+
+.right_box_container .text p {
+    margin-top: 16px;
+    font-size: 14px;
+    color: #999999;
+}
+
+.body_box .text:hover {
+    background-color: #e1eaf4;
+    outline: 1px solid #007bff;
+    /* 改变背景颜色 */
+}
+
+.body_box div img:hover {
+    outline: 3px solid #007bff;
+}
+
+.course_nav ul li :hover {
+    color: #007bff;
+    font-weight: bold;
+}
+
+/* 悬停h4 */
+.body_box h4:hover {
+    color: #007bff;
+}
+
+/* 点击后 */
+.body_box h4:active {
+    color: #ef9311;
+}
+
+
+.body_box .text span {
+    font-family: PingFangSC-Regular;
+    color: #fa6400;
+}
+
+/* 课程内容区域 */
+.bottom_body2 {
+    width: 1200px;
+    height: 271px;
+
+}
+
+.bottom_body2 ul {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+}
+
+.bottom_body2 ul li {
+    background-color: #f9fafb;
+    width: 228px;
+    height: 271px;
+    /* 下间距14px */
+    margin-bottom: 14px;
+    /* border: 1px solid blue; */
+}
+
+.bottom_body2 ul li:hover {
+    background-color: #e1eaf4;
+    outline: 1px solid #007bff;
+    /* 改变背景颜色 */
+}
+
+.bottom_body2 ul img:hover {
+    outline: 3px solid #007bff;
+}
+
+/* 悬停h4 */
+.bottom_body2 h4:hover {
+    color: #007bff;
+}
+
+/* 点击后 */
+.bottom_body2 h4:active {
+    color: #ef9311;
+}
+
+.bottom_body2 .pic {
+    width: 22px;
+    height: 156px;
+}
+
+.bottom_body2 .text {
+    padding: 20px 20px 22px 20px;
+}
+
+/* 给h4一个内容范围限制着 防止字少无法撑开下方的p */
+.bottom_body2 .text .limit {
+    height: 40px;
+}
+
+.bottom_body2 .text p {
+    margin-top: 16px;
+    font-size: 14px;
+    color: #999999;
+}
+
+.bottom_body2 .text span {
+    font-family: PingFangSC-Regular;
+    color: #fa6400;
+}
+
+/* ----------课程推荐结束-----------*/
+
+
+
+/* 空白区域 */
+.hv {
+    height: 500px;
+}

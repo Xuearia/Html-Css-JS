@@ -1,0 +1,851 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Tlias智能学习辅助系统 - 用户列表</title>
+    <style>
+        /* 1. 基础样式重置：消除浏览器默认差异 */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Microsoft YaHei', sans-serif;
+        }
+
+        body {
+            background-color: #f8f9fa;
+            color: #333;
+            line-height: 1.6;
+            padding: 0;
+            /* 覆盖原页面body padding，统一布局 */
+        }
+
+        /* 2. 导航栏样式：顶部系统信息与退出功能 */
+        .navbar {
+            background-color: #4e73df;
+            color: white;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 30px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .navbar h1 {
+            font-weight: bold;
+            font-size: 24px;
+        }
+
+        .navbar a {
+            color: white;
+            text-decoration: none;
+            transition: color 0.2s;
+        }
+
+        .navbar a:hover {
+            color: #e2e6ea;
+        }
+
+        /* 3. 搜索表单样式：筛选功能区域 */
+        .search-form {
+            background-color: white;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 8px;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            align-items: center;
+        }
+
+        .search-form label {
+            font-weight: 500;
+            margin-right: 5px;
+        }
+
+        .search-form input[type="text"],
+        .search-form select {
+            height: 38px;
+            padding: 6px 12px;
+            border: 1px solid #ced4da;
+            border-radius: 4px;
+            width: 200px;
+            transition: border-color 0.15s;
+        }
+
+        .search-form input[type="text"]:focus,
+        .search-form select:focus {
+            outline: none;
+            border-color: #4e73df;
+        }
+
+        .search-form button {
+            height: 38px;
+            padding: 0 15px;
+            border: none;
+            border-radius: 4px;
+            background-color: #4e73df;
+            color: white;
+            cursor: pointer;
+            transition: background-color 0.2s;
+            font-weight: 500;
+        }
+
+        .search-form button:hover {
+            background-color: #3a5ec6;
+        }
+
+        .search-form button[type="reset"] {
+            background-color: #e74a3b;
+        }
+
+        .search-form button[type="reset"]:hover {
+            background-color: #d6392a;
+        }
+
+        /* 4. 表格容器与表格样式（整合原用户列表表格样式） */
+        .table-container {
+            background-color: white;
+            border-radius: 8px;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+            overflow-x: auto;
+            /* 保留原表格的横向滚动适配 */
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th,
+        td {
+            padding: 12px 15px;
+            text-align: center;
+            border-bottom: 1px solid #e3e6f0;
+        }
+
+        th {
+            background-color: #4a6fa5;
+            /* 采用原用户列表的表头背景色 */
+            color: #fff;
+            /* 表头文字白色 */
+            font-weight: 600;
+            text-transform: none;
+            /* 取消原 uppercase，适配中文 */
+            font-size: 14px;
+        }
+
+        tr {
+            height: 45px;
+            /* 保留原表格行高 */
+        }
+
+        tbody tr:hover {
+            background-color: #f0f5ff;
+            /* 采用原表格hover效果 */
+            transition: background-color 0.3s ease;
+        }
+
+        /* 交替行背景色（保留原表格特性） */
+        tbody tr:nth-child(even) {
+            background-color: #f9fafc;
+        }
+
+        /* 头像样式（保留原功能，如需可删除） */
+        .avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid #e3e6f0;
+        }
+
+        /* 5. 操作按钮样式：编辑/删除功能 */
+        .action-buttons button {
+            padding: 6px 12px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 13px;
+            margin: 0 3px;
+            transition: background-color 0.2s;
+        }
+
+        .action-buttons .edit-btn {
+            background-color: #f6c23e;
+            color: #212529;
+        }
+
+        .action-buttons .edit-btn:hover {
+            background-color: #f4b619;
+        }
+
+        .action-buttons .delete-btn {
+            background-color: #e74a3b;
+            color: white;
+        }
+
+        .action-buttons .delete-btn:hover {
+            background-color: #d6392a;
+        }
+
+        /* 6. 分页样式：控制数据分页显示 */
+        .pagination {
+            display: flex;
+            justify-content: center;
+            margin-top: 20px;
+            list-style: none;
+        }
+
+        .pagination li {
+            margin: 0 5px;
+        }
+
+        .pagination a {
+            padding: 8px 12px;
+            border: 1px solid #dee2e6;
+            border-radius: 4px;
+            text-decoration: none;
+            color: #4e73df;
+            transition: background-color 0.2s;
+        }
+
+        .pagination a:hover {
+            background-color: #f8f9fc;
+        }
+
+        .pagination .active a {
+            background-color: #4e73df;
+            color: white;
+            border-color: #4e73df;
+        }
+
+        /* 7. 页脚样式：版权信息 */
+        .footer {
+            background-color: #4e73df;
+            color: white;
+            text-align: center;
+            padding: 15px 0;
+            margin-top: 30px;
+        }
+
+        /* 8. 容器样式：统一页面宽度与居中 */
+        #container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px 0;
+        }
+
+        /* 9. 弹窗样式：编辑和删除确认窗口 */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            overflow: auto;
+            background-color: rgba(0, 0, 0, 0.4);
+        }
+
+        .modal-content {
+            background-color: #fefefe;
+            margin: 10% auto;
+            padding: 20px;
+            border: 1px solid #888;
+            width: 400px;
+            border-radius: 8px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid #e3e6f0;
+        }
+
+        .modal-header h2 {
+            color: #3a5ec6;
+        }
+
+        .close {
+            color: #aaa;
+            font-size: 28px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .close:hover,
+        .close:focus {
+            color: #333;
+            text-decoration: none;
+        }
+
+        .modal-body {
+            margin-bottom: 15px;
+        }
+
+        .modal-footer {
+            display: flex;
+            justify-content: flex-end;
+            gap: 10px;
+        }
+
+        .modal-footer button {
+            padding: 8px 15px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: 500;
+        }
+
+        .modal-footer .confirm-btn {
+            background-color: #4e73df;
+            color: white;
+        }
+
+        .modal-footer .cancel-btn {
+            background-color: #e74a3b;
+            color: white;
+        }
+
+        /* 10. 表单样式：编辑用户信息表单 */
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: 500;
+        }
+
+        .form-group input,
+        .form-group select {
+            width: 100%;
+            padding: 8px 12px;
+            border: 1px solid #ced4da;
+            border-radius: 4px;
+        }
+
+        /* 11. 提示消息样式：顶部弹窗通知 */
+        .toast {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            padding: 15px 20px;
+            border-radius: 4px;
+            color: white;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            opacity: 0;
+            transition: opacity 0.3s;
+            z-index: 1001;
+        }
+
+        .toast.success {
+            background-color: #1cc88a;
+        }
+
+        .toast.error {
+            background-color: #e74a3b;
+        }
+
+        .toast.show {
+            opacity: 1;
+        }
+
+        /* 12. 标题样式（保留原用户列表标题特性） */
+        h1 {
+            text-align: center;
+            font-size: 28px;
+            color: #333;
+            margin-bottom: 30px;
+            letter-spacing: 1px;
+            text-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+        }
+    </style>
+</head>
+
+<body>
+    <div id="container">
+        <!-- 顶部导航栏 -->
+        <div class="navbar">
+            <h1>Tlias智能学习辅助系统</h1>
+            <a href="#" id="logoutBtn">退出登录</a>
+        </div>
+
+        <!-- 搜索表单区域（如需调整筛选条件，可在此修改） -->
+        <form class="search-form" id="searchForm">
+            <div class="form-group">
+                <label for="name">姓名：</label>
+                <input type="text" id="name" name="name" placeholder="请输入姓名">
+            </div>
+
+            <div class="form-group">
+                <label for="username">用户名：</label>
+                <input type="text" id="username" name="username" placeholder="请输入用户名">
+            </div>
+
+            <div class="form-group">
+                <label for="age">年龄范围：</label>
+                <input type="number" id="ageMin" name="ageMin" placeholder="最小年龄">
+                <input type="number" id="ageMax" name="ageMax" placeholder="最大年龄">
+            </div>
+
+            <div class="button-group">
+                <button type="button" id="searchBtn">查询</button>
+                <button type="button" id="resetBtn">清空</button>
+            </div>
+        </form>
+
+        <!-- 用户列表表格（整合原表格结构，新增操作列） -->
+        <div class="table-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>用户名</th>
+                        <th>姓名</th>
+                        <th>年龄</th>
+                        <th>更新时间</th>
+                        <th>操作</th> <!-- 新增操作列 -->
+                    </tr>
+                </thead>
+                <tbody id="tableBody">
+                    <!-- 数据将通过Vue + 接口对接后动态渲染 -->
+                </tbody>
+            </table>
+        </div>
+
+        <!-- 分页区域 -->
+        <ul class="pagination" id="pagination">
+            <!-- 分页控件将动态生成 -->
+        </ul>
+
+        <!-- 页脚 -->
+        <footer class="footer">
+            <p>江苏传智播客教育科技股份有限公司</p>
+            <p>版权所有 Copyright 2006-2024 All Rights Reserved</p>
+        </footer>
+    </div>
+
+    <!-- 编辑弹窗（适配用户列表字段） -->
+    <div id="editModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>编辑用户</h2>
+                <span class="close" id="closeEditModal">&times;</span>
+            </div>
+            <div class="modal-body">
+                <form id="editForm">
+                    <input type="hidden" id="editId"> <!-- 隐藏ID字段 -->
+                    <div class="form-group">
+                        <label for="editUsername">用户名：</label>
+                        <input type="text" id="editUsername" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="editName">姓名：</label>
+                        <input type="text" id="editName" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="editAge">年龄：</label>
+                        <input type="number" id="editAge" min="0" max="150" required>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button type="button" id="saveEditBtn">保存</button>
+                <button type="button" id="cancelEditBtn">取消</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 删除确认弹窗 -->
+    <div id="deleteModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>确认删除</h2>
+                <span class="close" id="closeDeleteModal">&times;</span>
+            </div>
+            <div class="modal-body">
+                <p>确定要删除用户 <span id="deleteUserName"></span>（ID: <span id="deleteUserId"></span>）吗？</p>
+                <p class="text-danger">此操作不可撤销！</p>
+            </div>
+            <div class="modal-footer">
+                <button type="button" id="confirmDeleteBtn">确认</button>
+                <button type="button" id="cancelDeleteBtn">取消</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 提示消息容器 -->
+    <div id="toast" class="toast"></div>
+
+    <!-- 引入外部资源（确保路径正确） -->
+    <script src="js/axios.min.js"></script>
+    <script src="./js/vue.esm-browser.js"></script>
+    <script>
+        // 1. 全局状态管理（分页、筛选相关）
+        const state = {
+            currentPage: 1,
+            pageSize: 5,
+            totalCount: 0, // 总数据量（从接口获取）
+            filterParams: {} // 筛选参数
+        };
+
+        // 2. DOM元素缓存
+        const dom = {
+            tableBody: document.getElementById('tableBody'),
+            pagination: document.getElementById('pagination'),
+            searchBtn: document.getElementById('searchBtn'),
+            resetBtn: document.getElementById('resetBtn'),
+            editModal: document,
+            editModal: document.getElementById('editModal'),
+            deleteModal: document.getElementById('deleteModal'),
+            closeEditModal: document.getElementById('closeEditModal'),
+            closeDeleteModal: document.getElementById('closeDeleteModal'),
+            saveEditBtn: document.getElementById('saveEditBtn'),
+            confirmDeleteBtn: document.getElementById('confirmDeleteBtn'),
+            cancelEditBtn: document.getElementById('cancelEditBtn'),
+            cancelDeleteBtn: document.getElementById('cancelDeleteBtn'),
+            deleteUserName: document.getElementById('deleteUserName'),
+            deleteUserId: document.getElementById('deleteUserId'),
+            toast: document.getElementById('toast'),
+            logoutBtn: document.getElementById('logoutBtn'),
+            searchForm: document.getElementById('searchForm')
+        };
+
+        // 3. Vue应用实例（对接用户列表接口）
+        const app = Vue.createApp({
+            data() {
+                return {
+                    userList: [] // 存储接口返回的用户列表数据
+                };
+            },
+            methods: {
+                // 加载用户列表（支持分页和筛选）
+                async loadUserList() {
+                    try {
+                        // 构造请求参数（分页 + 筛选）
+                        const params = {
+                            pageNum: state.currentPage,
+                            pageSize: state.pageSize,
+                            ...state.filterParams
+                        };
+
+                        // 对接接口（请替换为您的真实接口地址）
+                        const response = await axios.get('/list', { params });
+                        const result = response.data;
+
+                        // 假设接口返回格式：{ data: [], total: 0 }
+                        this.userList = result.data || [];
+                        state.totalCount = result.total || 0;
+
+                        // 渲染表格和分页（Vue数据更新后触发）
+                        this.$nextTick(() => {
+                            renderTableActions(); // 为操作按钮绑定事件
+                            renderPagination(); // 重新渲染分页控件
+                        });
+
+                    } catch (error) {
+                        showToast('数据加载失败：' + (error.message || '网络异常'), 'error');
+                        console.error('加载用户列表错误：', error);
+                    }
+                }
+            },
+            mounted() {
+                // 页面初始化时加载第一页数据
+                this.loadUserList();
+            }
+        }).mount('#app');
+
+        // 4. 初始化页面：绑定事件监听
+        function init() {
+            bindEventListeners();
+        }
+
+        // 5. 事件绑定：统一管理页面交互事件
+        function bindEventListeners() {
+            // 搜索按钮：触发筛选逻辑
+            dom.searchBtn.addEventListener('click', handleSearch);
+
+            // 重置按钮：清空筛选条件并重新加载
+            dom.resetBtn.addEventListener('click', handleReset);
+
+            // 编辑弹窗：关闭/取消事件
+            dom.closeEditModal.addEventListener('click', () => dom.editModal.style.display = 'none');
+            dom.cancelEditBtn.addEventListener('click', () => dom.editModal.style.display = 'none');
+
+            // 删除弹窗：关闭/取消事件
+            dom.closeDeleteModal.addEventListener('click', () => dom.deleteModal.style.display = 'none');
+            dom.cancelDeleteBtn.addEventListener('click', () => dom.deleteModal.style.display = 'none');
+
+            // 保存编辑：提交修改请求
+            dom.saveEditBtn.addEventListener('click', handleSaveEdit);
+
+            // 确认删除：提交删除请求
+            dom.confirmDeleteBtn.addEventListener('click', handleConfirmDelete);
+
+            // 退出登录：模拟退出逻辑
+            dom.logoutBtn.addEventListener('click', handleLogout);
+        }
+
+        // 6. 搜索处理：获取筛选条件并重新加载数据
+        function handleSearch() {
+            // 收集筛选表单中的参数（根据实际字段调整）
+            state.filterParams = {
+                name: document.getElementById('name').value.trim(),
+                username: document.getElementById('username').value.trim(),
+                ageMin: document.getElementById('ageMin').value.trim() || undefined,
+                ageMax: document.getElementById('ageMax').value.trim() || undefined
+            };
+
+            // 清除空参数（避免接口报错）
+            Object.keys(state.filterParams).forEach(key => {
+                if (state.filterParams[key] === undefined || state.filterParams[key] === '') {
+                    delete state.filterParams[key];
+                }
+            });
+
+            // 重置到第一页并重新加载
+            state.currentPage = 1;
+            app.loadUserList();
+        }
+
+        // 7. 重置处理：清空筛选条件
+        function handleReset() {
+            dom.searchForm.reset();
+            state.filterParams = {};
+            state.currentPage = 1;
+            app.loadUserList();
+        }
+
+        // 8. 渲染表格操作按钮：为每行的编辑/删除按钮绑定事件
+        function renderTableActions() {
+            // 清除已有的事件监听（避免重复绑定）
+            const oldEditBtns = document.querySelectorAll('.edit-btn');
+            const oldDeleteBtns = document.querySelectorAll('.delete-btn');
+            oldEditBtns.forEach(btn => btn.removeEventListener('click', handleEditClick));
+            oldDeleteBtns.forEach(btn => btn.removeEventListener('click', handleDeleteClick));
+
+            // 为新渲染的按钮绑定事件
+            document.querySelectorAll('.edit-btn').forEach(btn => {
+                btn.addEventListener('click', handleEditClick);
+            });
+            document.querySelectorAll('.delete-btn').forEach(btn => {
+                btn.addEventListener('click', handleDeleteClick);
+            });
+        }
+
+        // 9. 编辑按钮点击：打开弹窗并填充当前用户数据
+        function handleEditClick(e) {
+            const btn = e.currentTarget;
+            const userId = btn.dataset.id; // 从按钮data-id获取用户ID
+            const userName = btn.dataset.name; // 从按钮data-name获取用户名
+            const userUsername = btn.dataset.username; // 从按钮data-username获取用户名
+            const userAge = btn.dataset.age; // 从按钮data-age获取年龄
+
+            // 填充编辑表单（根据实际字段调整）
+            document.getElementById('editId').value = userId;
+            document.getElementById('editName').value = userName;
+            document.getElementById('editUsername').value = userUsername;
+            document.getElementById('editAge').value = userAge;
+
+            // 显示编辑弹窗
+            dom.editModal.style.display = 'block';
+        }
+
+        // 10. 删除按钮点击：打开确认弹窗并显示用户信息
+        function handleDeleteClick(e) {
+            const btn = e.currentTarget;
+            const userId = btn.dataset.id;
+            const userName = btn.dataset.name;
+
+            // 显示要删除的用户信息
+            dom.deleteUserId.textContent = userId;
+            dom.deleteUserName.textContent = userName;
+            // 存储用户ID到弹窗元素（用于后续删除请求）
+            dom.deleteModal.dataset.userId = userId;
+
+            // 显示删除弹窗
+            dom.deleteModal.style.display = 'block';
+        }
+
+        // 11. 保存编辑：提交修改到接口
+        async function handleSaveEdit() {
+            // 获取表单数据
+            const editData = {
+                id: document.getElementById('editId').value.trim(),
+                name: document.getElementById('editName').value.trim(),
+                username: document.getElementById('editUsername').value.trim(),
+                age: document.getElementById('editAge').value.trim()
+            };
+
+            // 表单验证（基础校验）
+            if (!editData.id) {
+                showToast('用户ID不能为空', 'error');
+                return;
+            }
+            if (!editData.name) {
+                showToast('姓名不能为空', 'error');
+                return;
+            }
+            if (!editData.username) {
+                showToast('用户名不能为空', 'error');
+                return;
+            }
+            if (!editData.age || isNaN(editData.age) || editData.age < 0 || editData.age > 150) {
+                showToast('请输入有效的年龄（0-150）', 'error');
+                return;
+            }
+
+            try {
+                // 提交修改请求（请替换为您的真实接口地址）
+                await axios.put('/user/update', editData);
+
+                // 关闭弹窗并重新加载数据
+                dom.editModal.style.display = 'none';
+                showToast('修改成功', 'success');
+                app.loadUserList();
+
+            } catch (error) {
+                showToast('修改失败：' + (error.message || '服务器异常'), 'error');
+                console.error('编辑用户错误：', error);
+            }
+        }
+
+        // 12. 确认删除：提交删除请求
+        async function handleConfirmDelete() {
+            const userId = dom.deleteModal.dataset.userId;
+            if (!userId) {
+                showToast('用户ID不存在', 'error');
+                dom.deleteModal.style.display = 'none';
+                return;
+            }
+
+            try {
+                // 提交删除请求（请替换为您的真实接口地址）
+                await axios.delete(`/user/delete/${userId}`);
+
+                // 关闭弹窗并重新加载数据
+                dom.deleteModal.style.display = 'none';
+                showToast('删除成功', 'success');
+                app.loadUserList();
+
+            } catch (error) {
+                showToast('删除失败：' + (error.message || '服务器异常'), 'error');
+                console.error('删除用户错误：', error);
+            }
+        }
+
+        // 13. 退出登录：模拟退出逻辑（请替换为真实退出接口）
+        async function handleLogout(e) {
+            e.preventDefault();
+            try {
+                // 调用退出接口（如需要）
+                // await axios.post('/logout');
+
+                showToast('已成功退出登录', 'success');
+                // 延迟跳转（给用户提示时间）
+                setTimeout(() => {
+                    window.location.href = '/login'; // 跳转到登录页
+                }, 1500);
+
+            } catch (error) {
+                showToast('退出失败：' + (error.message || '网络异常'), 'error');
+            }
+        }
+
+        // 14. 渲染分页控件：根据总数据量和当前页生成分页按钮
+        function renderPagination() {
+            const totalPages = Math.ceil(state.totalCount / state.pageSize);
+            dom.pagination.innerHTML = '';
+
+            // 无数据时隐藏分页
+            if (totalPages <= 1) {
+                return;
+            }
+
+            // 1. 上一页按钮
+            const prevLi = document.createElement('li');
+            prevLi.innerHTML = `<a href="#" data-page="${state.currentPage - 1}">上一页</a>`;
+            if (state.currentPage === 1) {
+                prevLi.classList.add('disabled');
+                prevLi.querySelector('a').addEventListener('click', e => e.preventDefault());
+            } else {
+                prevLi.querySelector('a').addEventListener('click', e => {
+                    e.preventDefault();
+                    state.currentPage--;
+                    app.loadUserList();
+                });
+            }
+            dom.pagination.appendChild(prevLi);
+
+            // 2. 页码按钮（最多显示5个页码，避免溢出）
+            const maxShowPages = 5;
+            let startPage = Math.max(1, state.currentPage - Math.floor(maxShowPages / 2));
+            let endPage = startPage + maxShowPages - 1;
+
+            // 调整结束页码（避免超过总页数）
+            if (endPage > totalPages) {
+                endPage = totalPages;
+                startPage = Math.max(1, endPage - maxShowPages + 1);
+            }
+
+            // 生成页码按钮
+            for (let i = startPage; i <= endPage; i++) {
+                const pageLi = document.createElement('li');
+                if (i === state.currentPage) {
+                    pageLi.classList.add('active');
+                }
+                pageLi.innerHTML = `<a href="#" data-page="${i}">${i}</a>`;
+                pageLi.querySelector('a').addEventListener('click', e => {
+                    e.preventDefault();
+                    state.currentPage = i;
+                    app.loadUserList();
+                });
+                dom.pagination.appendChild(pageLi);
+            }
+
+            // 3. 下一页按钮
+            const nextLi = document.createElement('li');
+            nextLi.innerHTML = `<a href="#" data-page="${state.currentPage + 1}">下一页</a>`;
+            if (state.currentPage === totalPages) {
+                nextLi.classList.add('disabled');
+                nextLi.querySelector('a').addEventListener('click', e => e.preventDefault());
+            } else {
+                nextLi.querySelector('a').addEventListener('click', e => {
+                    e.preventDefault();
+                    state.currentPage++;
+                    app.loadUserList();
+                });
+            }
+            dom.pagination.appendChild(nextLi);
+        }
+
+        // 15. 显示提示消息：顶部弹窗通知（成功/错误）
+        function showToast(message, type = 'success') {
+            // 清除之前的提示
+            dom.toast.className = 'toast';
+            // 设置消息内容和类型
+            dom.toast.textContent = message;
+            dom.toast.classList.add(type, 'show');
+            // 3秒后自动隐藏
+            setTimeout(() => {
+                dom.toast.classList.remove('show');
+            }, 3000);
+        }
+
+        // 16. 页面加载完成后初始化
+        window.addEventListener('load', init);
+    </script>
+</body>
+
+</html>

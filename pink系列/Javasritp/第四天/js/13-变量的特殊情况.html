@@ -1,0 +1,49 @@
+<!--
+ * @Author: error: error: git config user.name & please set dead value or install git && error: git config user.email & please set dead value or install git & please set dead value or install git
+ * @Date: 2023-03-18 22:53:59
+ * @LastEditors: error: error: git config user.name & please set dead value or install git && error: git config user.email & please set dead value or install git & please set dead value or install git
+ * @LastEditTime: 2023-03-19 18:13:48
+ * @FilePath: \从0到1的楷楷\从0到1的楷楷\pink系列\Javasritp\第四天\js\13-变量的特殊情况.html
+ * @Description: 这是默认设置,请设置`customMade`, 打开koroFileHeader查看配置 进行设置: https://github.com/OBKoro1/koro1FileHeader/wiki/%E9%85%8D%E7%BD%AE
+-->
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+</head>
+
+<body>
+  <script>
+    // let num = 20
+    // function fn() {
+    //   num = 10  // 全局变量来看  强烈不允许
+    // }
+    // fn()
+    // console.log(num)
+
+    // function fun(x, y) {
+    //   // 形参可以看做是函数的局部变量
+    //   console.log(x)
+    // }
+    // fun(1, 2)
+    // console.log(x)  // 错误的
+
+    // let num = 10
+    function fn() {
+      // let num = 20
+      function fun() {
+        // let num = 30
+        console.log(num)
+      }
+      fun()
+    }
+    fn()
+
+  </script>
+</body>
+
+</html>

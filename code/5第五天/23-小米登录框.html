@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>小米登录框</title>
+
+    <style>
+        .box {
+            margin: 100px auto;
+            width: 400px;
+            height: 350px;
+            /* border: 1px solid pink; */
+            text-align: center;
+        }
+
+        h1 {
+            display: inline-block;
+            width: 50px;
+            height: 50px;
+            background: url(./images/mi-logo.png) no-repeat center #ff4c00;
+            margin: 30px 0 0 0;
+        }
+
+        h2 {
+            font-size: 28px;
+            font-weight: 100;
+
+        }
+
+        input {
+            width: 355px;
+            height: 50px;
+            border: 1px solid #ccc;
+            margin-bottom: 14px;
+            /* 不要盒子被撑大，自动内减 */
+            box-sizing: border-box;
+        }
+
+        button {
+            width: 355px;
+            height: 50px;
+            background-color: #ff4c00;
+            color: azure;
+            border: none;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="box">
+        <h1></h1>
+        <h2>小米账号登录</h2>
+        <input type="password" placeholder="游戏/手机/小米ID">
+        <input type="password" placeholder="游戏/手机/小米ID">
+        <button>登录</button>
+    </div>
+</body>
+
+</html>

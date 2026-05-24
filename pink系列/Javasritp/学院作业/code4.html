@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <title>初学版 - 等腰三角形</title>
+    <style>
+        /* 简单样式：让文字居中，用等宽字体保证空格和*对齐 */
+        body {
+            text-align: center;
+            font-family: "Courier New", 宋体;
+        }
+    </style>
+</head>
+
+<body>
+    <script>
+        var inputRows = prompt("请输入三角形的行数（比如3、6）：");
+        var rows = parseInt(inputRows);
+
+        if (isNaN(rows) || rows <= 0) {
+            alert("输入错啦！请重新打开页面，输入正整数（比如1、5、7）");
+        } else {
+            if (rows <= 5) {
+                for (var i = 1; i <= rows; i++) {
+                    for (var j = 1; j <= rows - i; j++) {
+                        document.write("&nbsp;");
+                    }
+                    for (var k = 1; k <= 2 * i - 1; k++) {
+                        document.write("*");
+                    }
+                    document.write("<br>");
+                }
+            } else {
+                for (var i = rows; i >= 1; i--) {
+                    for (var j = 1; j <= rows - i; j++) {
+                        document.write("&nbsp;");
+                    }
+                    for (var k = 1; k <= 2 * i - 1; k++) {
+                        document.write("*");
+                    }
+                    document.write("<br>");
+                }
+            }
+        }
+    </script>
+</body>
+
+</html>

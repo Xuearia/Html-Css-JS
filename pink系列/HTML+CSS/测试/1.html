@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<body>
+    <script>
+        // 定义构造函数
+        function Students(name, gender) {
+            this.name = name;
+            this.gender = gender;
+        }
+
+        // 给原型添加一个共有属性（所有学生共享）
+        Students.prototype.major = '计算机';
+
+        // 给原型添加一个方法
+        Students.prototype.stuMsg = function () {
+            document.writeln(
+                '我叫 ' + this.name + '，性别：' + this.gender +
+                '，专业：' + Students.prototype.major + '<br>'
+            );
+        }
+
+        // 创建两个学生对象
+        var a1 = new Students('张三', '男');
+        var a2 = new Students('张一', '女');
+
+        // 调用方法显示信息
+        a1.stuMsg();
+        a2.stuMsg();
+    </script>
+</body>
+
+</html>

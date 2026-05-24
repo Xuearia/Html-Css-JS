@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <title>复合选择器之子元素选择器</title>
+    <style>
+        .nav>a{
+            color: red;
+        }
+.hot>a{
+    color: red;
+}
+ul a{
+    color: green;
+}
+        /* 元素1和元素2中间用大于号隔开 */
+        /* 元素1是父级，元素2是子级，最终选择是元素2 */
+        /* 元素2必须是亲儿子，其孙子,重孙子都不归他管。
+        所以它只对子元素生效，我们可以叫他亲儿子选择器。 */
+    </style>
+</head>
+
+<body>
+    <div class="nav">
+        <a href="#">我是儿子</a>
+        <p id="love">
+            <a href="#">我是孙子</a>
+        </p>
+    </div>
+
+    <!-- 要求将 大肘子  改为红色 -->
+    <!-- 猪头猪屁股改为绿色 -->
+    <div class="hot">
+        <a href="#">大肘子</a>
+        <ul>
+            <li><a href="#">猪头</a></li>
+            <li><a href="#">猪屁股</a></li>
+        </ul>
+    </div>
+</body>
+
+</html>

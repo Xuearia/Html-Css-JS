@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+                    var n = parseInt(prompt('请输入行数：'));
+                    for (var i = 1; i <= n; i++) {
+                        for (var j = 1; j <= n - i; j++) {
+                            document.write('&nbsp;');
+                        }
+                        for (var k = 1; k <= 2 * i - 1; k++) {
+                            document.write('*');
+                        }
+                        document.write('<br>');
+                    }
+    </script>
+</body>
+</html>

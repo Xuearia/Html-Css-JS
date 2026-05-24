@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<style>
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+
+    li {
+        list-style: none;
+    }
+
+    .box {
+        width: 1200px;
+        height: 418px;
+        margin: 50px auto;
+        border: 1px solid #ddd;
+        border-radius: 10px;
+    }
+
+    .box ul {
+        display: flex;
+        /* 弹性盒子换行 */
+        flex-wrap: wrap;
+        /* 调整主轴对齐方式 */
+        justify-content: space-between;
+
+        /* 调整 行对齐方式 */
+        align-content: space-between;
+
+        padding: 90px 40px 90px 60px;
+        height: 418px;
+
+    }
+
+    .box li {
+        display: flex;
+        width: 500px;
+        height: 88px;
+        /* background-color: pink; */
+    }
+
+    h4 {
+        font-size: 20px;
+        line-height: 40px;
+        font-weight: 400;
+
+    }
+
+    p {
+    font-size: 14px;
+    color: #666;
+    }
+    .img_box{
+    margin-right: 15px;
+    }
+    /* 鼠标悬停变为蓝色 */
+    h4:hover{
+    color: rgb(13, 164, 245);
+    }
+    /* 鼠标悬停h4 p标签会和同时变色*/
+    h4:hover + p {
+  color: rgb(218, 181, 33);
+}
+
+</style>
+
+<body>
+    <div class="box">
+        <ul>
+            <li>
+                <div class="img_box"><img src="./17-综合案例-抖音解决方案/images/1.svg" alt=""></div>
+                <div class="text_div">
+                    <h4>一键发布多端</h4>
+                    <p>发布视频到抖音短视频、西瓜视频及今日头条</p>
+                </div>
+            </li>
+            <li>
+                <div class="img_box"><img src="./17-综合案例-抖音解决方案/images/2.svg" alt=""></div>
+                <div class="text_div">
+                    <h4>管理视频内容</h4>
+                    <p>支持修改已发布稿件状态和实时查询视频审核状态</p>
+                </div>
+            </li>
+            <li>
+                <div class="img_box"><img src="./17-综合案例-抖音解决方案/images/3.svg" alt=""></div>
+                <div class="text_div">
+                    <h4>发布携带组件</h4>
+                    <p>
+                        支持分享内容携带小程序、地理位置信息等组件，扩展内容及突出地域性</p>
+                </div>
+            </li>
+            <li>
+                <div class="img_box"><img src="./17-综合案例-抖音解决方案/images/4.svg" alt=""></div>
+                <div class="text_div">
+                    <h4>数据评估分析</h4>
+                    <p>
+                        获取视频在对应产品内的数据表现、获取抖音热点，及时进行表现评估</p>
+                </div>
+            </li>
+        </ul>
+    </div>
+</body>
+
+</html>

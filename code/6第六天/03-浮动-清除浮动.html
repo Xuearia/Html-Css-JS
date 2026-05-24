@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>浮动-清除浮动</title>
+    <style>
+        .father {
+            margin: 10px auto;
+            width: 1200px;
+            /* height: 300px; */
+            background-color: pink;
+            overflow: hidden;/*最好用的方法 直接在父级清除浮动 楷楷最喜欢 */
+        }
+
+        .left {
+            float: left;
+            width: 200px;
+            height: 300px;
+            background-color: skyblue;
+        }
+
+        .right {
+            float: right;
+            width: 950px;
+            height: 300px;
+            background-color: orange;
+        }
+
+        .bottom {
+            height: 100px;
+            background-color: brown;
+        }
+
+        /* 双伪元素清除浮动(不需要自己写 未来需要时调用 复制粘贴就好) */
+        /* .clearfix::after {
+            content: "";
+            display: block;
+
+            .clearfix::after{
+            clear:both;
+            }
+        } */
+    </style>
+</head>
+
+<body>
+    <div class="father clearfix">
+        <div class="left"></div>
+        <div class="right"></div>
+    </div>
+    <div class="bottom"></div>
+</body>
+
+</html>

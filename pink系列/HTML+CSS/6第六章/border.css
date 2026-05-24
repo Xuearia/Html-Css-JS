@@ -1,0 +1,61 @@
+
+.qwe {
+    background-color: antiquewhite;
+    width: 500px;
+    height: 500px;
+}
+
+.qwe .div1,
+.div2,
+.div3,
+.div4,
+.div5,
+.div6,
+.div7,
+.div8,
+.div9
+ {
+    width: 100px;
+    height: 100px;
+    margin:20px  ;
+    display: inline-block;
+    border-radius: 14px;
+    /* border-radius：像素;圆角边框 */
+}
+
+
+
+.div1 {
+    background-color: pink;
+}
+
+.div2 {
+    background-color: green;
+}
+
+.div3 {
+    background-color: blue;
+}
+
+.div4 {
+    background-color: yellow;
+}
+
+.div5 {
+    background-color: red;
+}
+
+.div6 {
+    background-color: purple;
+}
+.div7 {
+    background-color: brown;
+}
+
+.div8 {
+    background-color: teal;
+}
+
+.div9 {
+    background-color: cyan;
+}

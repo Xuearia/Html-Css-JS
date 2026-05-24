@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <title>显示模式之块级元素</title>
+    <style>
+        div {
+            /* width: 200px; */
+            /* 设置div宽 */
+            height: 200px;
+            /* 设置div高 */
+            background-color: pink;
+            /* 设置div背景颜色 */
+        }
+    </style>
+</head>
+
+<body>
+    <div>比较霸道,自己独占一行</div> 瑟瑟发抖
+    <p>
+        <div>这里有问题</div>
+    </p>
+</body>
+
+</html>
+<!-- 块元素特点 -->
+<!-- 1.div独占一行，比较霸道 -->
+<!-- 2。高度，宽度，内外边距可以控制。 -->
+<!-- 3.宽度默认是容器(父级宽度)的100%。 -->
+<!-- 4.是一个容器及盒子，里面可以放行或者块级元素。 -->
+
+<!-- 注意事项！！！注意事项！！！ -->
+·文字类的元素内不能使用块元素
+·<P>标签主要用于存放文字，因此<P>里面不能放块级元素，特别是<div>
+    比如：<p><div></div></p>  ！！！！！(错误)！！！！！
+    正确：<div><p></p></div>   
+·同理，

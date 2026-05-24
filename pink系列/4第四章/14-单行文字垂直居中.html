@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <title>单行文字垂直居中</title>
+    <style>
+        #div1 {
+            width: 200px;
+            height: 40px;
+            background-color: pink;
+            border:1px solid black;
+        }
+        #div2 {
+            width: 200px;
+            height: 40px;
+            background-color: pink;
+            border:1px solid red;
+            border-top: none;
+            line-height: 40px;
+            /* 想实现单行文字垂直居中，可以让行高line-height等于盒子height高度 */
+
+            /* 原理： */
+            /* 行高的上空隙把文字挤到了中间.是如果行高小于盒子高度，文字会偏上，如果行高大于盒子高度，则文字偏下 */
+        }
+    </style>
+</head>
+
+<body>
+    <div id="div1">居中前</div>
+    <div id="div2">我要居中</div>
+</body>
+
+</html>

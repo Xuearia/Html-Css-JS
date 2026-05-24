@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        .body_box {
+            display: flex;
+            width: 1198px;
+            height: 386px;
+            background-color: #e1eaf4;
+        }
+
+        .left_box_container {
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-start;
+            /* 使左侧盒子在顶部 */
+            align-items: flex-start;
+            /* 使左侧盒子在左侧 */
+            width: 228px;
+        }
+
+        .left_box {
+            width: 228px;
+            height: 386px;
+            border: 2px solid green;
+        }
+
+        .right_box_container {
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            /* 使上部和下部盒子分别在顶部和底部 */
+            align-items: flex-end;
+            /* 使上部和下部盒子在右侧 */
+            width: 957px;
+        }
+
+        .top_box {
+            width: 957px;
+            height: 100px;
+            border: 2px solid pink;
+        }
+
+        .bottom_box {
+            width: 957px;
+            height: 269px;
+            border: 2px solid blue;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="body_box">
+        <!-- 左侧盒子容器 -->
+        <div class="left_box_container">
+            <div class="left_box">
+                左
+            </div>
+        </div>
+
+        <!-- 右侧盒子容器 -->
+        <div class="right_box_container">
+            <div class="top_box">
+                上
+            </div>
+            <div class="bottom_box">
+                下
+            </div>
+        </div>
+    </div>
+</body>
+
+</html>

@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="zh">
+
+<head>
+    <meta charset="UTF-8" />
+    <title>窗口操作示例</title>
+</head>
+
+<body>
+
+    <button onclick="openSchoolWindow()">打开学校官网</button>
+    <button onclick="closeAllWindows()">关闭所有窗口</button>
+
+    <script>
+        let schoolWindow = null; // 保存新开窗口的引用
+
+        function openSchoolWindow() {
+            // 定义学校官网的URL（请替换为实际地址）
+            const url = "https://www.school.edu"; // 示例URL
+
+            // 使用 window.open 打开新窗口
+            schoolWindow = window.open(
+                url,
+                "school",
+                "width=400,height=100,top=110,left=120"
+            );
+
+            // 如果打开失败（如被浏览器阻止），提示用户
+            if (!schoolWindow) {
+                alert("弹窗被浏览器阻止，请检查设置！");
+            }
+        }
+
+        function closeAllWindows() {
+            // 关闭学校官网窗口
+            if (schoolWindow && !schoolWindow.closed) {
+                schoolWindow.close();
+            }
+
+            // 关闭主窗口（当前页面）
+            window.close(); // 注意：只有在非浏览器默认页面或弹出窗口中才有效
+        }
+    </script>
+
+</body>
+
+</html>

@@ -1,0 +1,83 @@
+<!--
+ * @Author: error: error: git config user.name & please set dead value or install git && error: git config user.email & please set dead value or install git & please set dead value or install git
+ * @Date: 2023-03-17 19:48:04
+ * @LastEditors: error: error: git config user.name & please set dead value or install git && error: git config user.email & please set dead value or install git & please set dead value or install git
+ * @LastEditTime: 2023-03-18 10:26:40
+ * @FilePath: \从0到1的楷楷\从0到1的楷楷\pink系列\Javasritp\第二天\js\闰年.html
+ * @Description: 这是默认设置,请设置`customMade`, 打开koroFileHeader查看配置 进行设置: https://github.com/OBKoro1/koro1FileHeader/wiki/%E9%85%8D%E7%BD%AE
+-->
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <script>
+        //     let num=prompt("请输入一个年份：")
+        // if(!(num%4)&&(num%100||!(x%400))){
+        // alert("是闰年")
+        // }else{
+        // alert("是平年")
+        // }
+        // let i=1
+        // let sum=0
+        // while(i<=100){
+        //     sum=sum+i
+        // document.write(`${sum}<br>`)
+        // i++
+        // }
+        // let i=1
+        // let sum=0
+
+        // while(i<=100){
+        //     if(i%2===0){    
+        // sum=sum+i
+        // }
+        // }
+        // document.write(sum)
+
+        // while(true){
+        //     let num=prompt("你爱我吗？")
+        // if(num==='爱'){
+        // break;
+        // }
+        // }
+        let money = 100;
+        while (true) {
+            let re = +prompt(`
+        请您选择操作：
+        1.存钱
+        2.取钱
+        3.查看余额
+        4.退出
+    `)
+            if (re === 4) {
+                break
+            }
+            switch (re) {
+            case 1:
+            let cun = +prompt("输入存入金额：")
+            money = cun + money
+            alert(`您的金额为${money}`)
+            break;
+            case 2:
+            let qun=+prompt("输入取出金额：")
+            money=money-qun
+            alert(`成功取出${qun}元`)
+            break
+            case 3:
+            alert(`您的余额为${money}`)
+            break
+            }
+        }
+
+
+    </script>
+</body>
+
+</html>

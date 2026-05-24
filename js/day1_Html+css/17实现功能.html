@@ -1,0 +1,819 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Tlias智能学习辅助系统</title>
+    <style>
+        /* 基础样式重置：消除浏览器默认样式差异，设置统一的盒模型和字体 */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Microsoft YaHei', sans-serif;
+        }
+
+        body {
+            background-color: #f8f9fa;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        /* 导航栏样式：顶部导航区域，使用蓝色主题，提供系统名称和退出功能 */
+        .navbar {
+            background-color: #4e73df;
+            color: white;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 30px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .navbar h1 {
+            font-weight: bold;
+            font-size: 24px;
+        }
+
+        .navbar a {
+            color: white;
+            text-decoration: none;
+            transition: color 0.2s;
+        }
+
+        .navbar a:hover {
+            color: #e2e6ea;
+        }
+
+        /* 搜索表单样式：用户可通过姓名、性别、职位筛选数据 */
+        .search-form {
+            background-color: white;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 8px;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            align-items: center;
+        }
+
+        .search-form label {
+            font-weight: 500;
+            margin-right: 5px;
+        }
+
+        .search-form input[type="text"],
+        .search-form select {
+            height: 38px;
+            padding: 6px 12px;
+            border: 1px solid #ced4da;
+            border-radius: 4px;
+            width: 200px;
+            transition: border-color 0.15s;
+        }
+
+        .search-form input[type="text"]:focus,
+        .search-form select:focus {
+            outline: none;
+            border-color: #4e73df;
+        }
+
+        .search-form button {
+            height: 38px;
+            padding: 0 15px;
+            border: none;
+            border-radius: 4px;
+            background-color: #4e73df;
+            color: white;
+            cursor: pointer;
+            transition: background-color 0.2s;
+            font-weight: 500;
+        }
+
+        .search-form button:hover {
+            background-color: #3a5ec6;
+        }
+
+        .search-form button[type="reset"] {
+            background-color: #e74a3b;
+        }
+
+        .search-form button[type="reset"]:hover {
+            background-color: #d6392a;
+        }
+
+        /* 表格样式：展示用户数据，包括头像、基本信息和操作按钮 */
+        .table-container {
+            background-color: white;
+            border-radius: 8px;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th,
+        td {
+            padding: 12px 15px;
+            text-align: center;
+            border-bottom: 1px solid #e3e6f0;
+        }
+
+        th {
+            background-color: #f8f9fc;
+            color: #858796;
+            text-transform: uppercase;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        tr:hover {
+            background-color: #f8f9fc;
+        }
+
+        .avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid #e3e6f0;
+        }
+
+        .action-buttons button {
+            padding: 6px 12px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 13px;
+            margin: 0 3px;
+            transition: background-color 0.2s;
+        }
+
+        .action-buttons .edit-btn {
+            background-color: #f6c23e;
+            color: #212529;
+        }
+
+        .action-buttons .edit-btn:hover {
+            background-color: #f4b619;
+        }
+
+        .action-buttons .delete-btn {
+            background-color: #e74a3b;
+            color: white;
+        }
+
+        .action-buttons .delete-btn:hover {
+            background-color: #d6392a;
+        }
+
+        /* 分页样式：控制表格数据的分页显示 */
+        .pagination {
+            display: flex;
+            justify-content: center;
+            margin-top: 20px;
+            list-style: none;
+        }
+
+        .pagination li {
+            margin: 0 5px;
+        }
+
+        .pagination a {
+            padding: 8px 12px;
+            border: 1px solid #dee2e6;
+            border-radius: 4px;
+            text-decoration: none;
+            color: #4e73df;
+            transition: background-color 0.2s;
+        }
+
+        .pagination a:hover {
+            background-color: #f8f9fc;
+        }
+
+        .pagination .active a {
+            background-color: #4e73df;
+            color: white;
+            border-color: #4e73df;
+        }
+
+        /* 页脚样式：显示版权信息 */
+        .footer {
+            background-color: #4e73df;
+            color: white;
+            text-align: center;
+            padding: 15px 0;
+            margin-top: 30px;
+        }
+
+        #container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px 0;
+        }
+
+        /* 弹窗样式：编辑和删除操作的模态窗口 */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            overflow: auto;
+            background-color: rgba(0, 0, 0, 0.4);
+        }
+
+        .modal-content {
+            background-color: #fefefe;
+            margin: 10% auto;
+            padding: 20px;
+            border: 1px solid #888;
+            width: 400px;
+            border-radius: 8px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid #e3e6f0;
+        }
+
+        .modal-header h2 {
+            color: #3a5ec6;
+        }
+
+        .close {
+            color: #aaa;
+            font-size: 28px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .close:hover,
+        .close:focus {
+            color: #333;
+            text-decoration: none;
+        }
+
+        .modal-body {
+            margin-bottom: 15px;
+        }
+
+        .modal-footer {
+            display: flex;
+            justify-content: flex-end;
+            gap: 10px;
+        }
+
+        .modal-footer button {
+            padding: 8px 15px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: 500;
+        }
+
+        .modal-footer .confirm-btn {
+            background-color: #4e73df;
+            color: white;
+        }
+
+        .modal-footer .cancel-btn {
+            background-color: #e74a3b;
+            color: white;
+        }
+
+        /* 表单样式：编辑用户信息的表单控件 */
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: 500;
+        }
+
+        .form-group input,
+        .form-group select {
+            width: 100%;
+            padding: 8px 12px;
+            border: 1px solid #ced4da;
+            border-radius: 4px;
+        }
+
+        /* 提示信息样式：顶部弹出的通知提示 */
+        .toast {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            padding: 15px 20px;
+            border-radius: 4px;
+            color: white;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            opacity: 0;
+            transition: opacity 0.3s;
+            z-index: 1001;
+        }
+
+        .toast.success {
+            background-color: #1cc88a;
+        }
+
+        .toast.error {
+            background-color: #e74a3b;
+        }
+
+        .toast.show {
+            opacity: 1;
+        }
+    </style>
+</head>
+
+<body>
+    <div id="container">
+        <!-- 顶部导航栏：显示系统名称和退出登录按钮 -->
+        <div class="navbar">
+            <h1>Tlias智能学习辅助系统</h1>
+            <a href="#" id="logoutBtn">退出登录</a>
+        </div>
+
+        <!-- 搜索表单区域：用户可输入条件筛选数据 -->
+        <form class="search-form" id="searchForm">
+            <div class="form-group">
+                <label for="name">姓名：</label>
+                <input type="text" id="name" name="name" placeholder="请输入姓名">
+            </div>
+
+            <div class="form-group">
+                <label for="gender">性别：</label>
+                <select id="gender" name="gender">
+                    <option value="">全部</option>
+                    <option value="1">男</option>
+                    <option value="2">女</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="position">职位：</label>
+                <select id="position" name="position">
+                    <option value="">全部</option>
+                    <option value="1">班主任</option>
+                    <option value="2">讲师</option>
+                    <option value="3">学工主管</option>
+                    <option value="4">教研主管</option>
+                    <option value="5">咨询师</option>
+                </select>
+            </div>
+
+            <div class="button-group">
+                <button type="button" id="searchBtn">查询</button>
+                <button type="button" id="resetBtn">清空</button>
+            </div>
+        </form>
+
+        <!-- 表格展示区：动态渲染用户数据 -->
+        <div class="table-container">
+            <table>
+                <!-- 表头 -->
+                <thead>
+                    <tr>
+                        <th>姓名</th>
+                        <th>性别</th>
+                        <th>头像</th>
+                        <th>职位</th>
+                        <th>入职日期</th>
+                        <th>最后操作时间</th>
+                        <th>操作</th>
+                    </tr>
+                </thead>
+
+                <!-- 表格主体内容：将通过JavaScript动态生成 -->
+                <tbody id="tableBody">
+                    <!-- 数据将通过JavaScript动态生成 -->
+                </tbody>
+            </table>
+        </div>
+
+        <!-- 分页区域：控制数据分页显示 -->
+        <ul class="pagination" id="pagination">
+            <!-- 分页将通过JavaScript动态生成 -->
+        </ul>
+
+        <!-- 页脚版权区域：显示公司信息和版权声明 -->
+        <footer class="footer">
+            <p>江苏传智播客教育科技股份有限公司</p>
+            <p>版权所有 Copyright 2006-2024 All Rights Reserved</p>
+        </footer>
+    </div>
+
+    <!-- 编辑弹窗：用于修改用户信息 -->
+    <div id="editModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>编辑用户</h2>
+                <span class="close" id="closeEditModal">&times;</span>
+            </div>
+            <div class="modal-body">
+                <form id="editForm">
+                    <input type="hidden" id="editId">
+                    <div class="form-group">
+                        <label for="editName">姓名：</label>
+                        <input type="text" id="editName" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="editGender">性别：</label>
+                        <select id="editGender">
+                            <option value="1">男</option>
+                            <option value="2">女</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="editPosition">职位：</label>
+                        <select id="editPosition">
+                            <option value="1">班主任</option>
+                            <option value="2">讲师</option>
+                            <option value="3">学工主管</option>
+                            <option value="4">教研主管</option>
+                            <option value="5">咨询师</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="editHireDate">入职日期：</label>
+                        <input type="date" id="editHireDate" required>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button type="button" id="saveEditBtn">保存</button>
+                <button type="button" id="cancelEditBtn">取消</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 删除确认弹窗：确认用户删除操作 -->
+    <div id="deleteModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>确认删除</h2>
+                <span class="close" id="closeDeleteModal">&times;</span>
+            </div>
+            <div class="modal-body">
+                <p>确定要删除用户 <span id="deleteUserName"></span> 吗？</p>
+                <p class="text-danger">此操作不可撤销！</p>
+            </div>
+            <div class="modal-footer">
+                <button type="button" id="confirmDeleteBtn">确认</button>
+                <button type="button" id="cancelDeleteBtn">取消</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 提示信息：顶部弹出的消息通知 -->
+    <div id="toast" class="toast"></div>
+
+    <script>
+        // 模拟数据：用于演示的用户数据集合
+        const mockData = [
+            { id: 1, name: "令狐冲", gender: 1, position: 2, hireDate: "2021-06-15", lastUpdate: "2024-09-16 15:30", avatar: "https://picsum.photos/200/200?random=1" },
+            { id: 2, name: "任盈盈", gender: 2, position: 5, hireDate: "2021-07-20", lastUpdate: "2024-09-17 09:00", avatar: "https://picsum.photos/200/200?random=2" },
+            { id: 3, name: "向问天", gender: 1, position: 1, hireDate: "2021-05-01", lastUpdate: "2024-09-15 17:45", avatar: "https://picsum.photos/200/200?random=3" },
+            { id: 4, name: "任我行", gender: 1, position: 4, hireDate: "2021-05-01", lastUpdate: "2024-09-15 17:45", avatar: "https://picsum.photos/200/200?random=4" },
+            { id: 5, name: "田伯光", gender: 1, position: 1, hireDate: "2021-06-15", lastUpdate: "2024-09-16 15:30", avatar: "https://picsum.photos/200/200?random=5" },
+            { id: 6, name: "不戒", gender: 2, position: 1, hireDate: "2021-07-20", lastUpdate: "2024-09-17 09:00", avatar: "https://picsum.photos/200/200?random=6" },
+            { id: 7, name: "左冷禅", gender: 1, position: 1, hireDate: "2021-05-01", lastUpdate: "2024-09-15 17:45", avatar: "https://picsum.photos/200/200?random=7" },
+            { id: 8, name: "定逸", gender: 2, position: 1, hireDate: "2021-05-01", lastUpdate: "2024-09-15 17:45", avatar: "https://picsum.photos/200/200?random=8" },
+            { id: 9, name: "新东方", gender: 1, position: 2, hireDate: "2021-05-01", lastUpdate: "2024-09-15 17:45", avatar: "https://picsum.photos/200/200?random=9" },
+            { id: 10, name: "金庸", gender: 1, position: 5, hireDate: "2021-05-01", lastUpdate: "2024-09-15 17:45", avatar: "https://picsum.photos/200/200?random=10" }
+        ];
+
+        // 职位映射：将职位ID映射为职位名称
+        const positionMap = {
+            1: "班主任",
+            2: "讲师",
+            3: "学工主管",
+            4: "教研主管",
+            5: "咨询师"
+        };
+
+        // 性别映射：将性别ID映射为性别名称
+        const genderMap = {
+            1: "男",
+            2: "女"
+        };
+
+        // 当前页码和每页显示数量：控制分页逻辑
+        let currentPage = 1;
+        const pageSize = 5;
+        let filteredData = [...mockData]; // 过滤后的数据，初始化为全部数据
+
+        // DOM 元素：缓存页面上的重要元素，避免重复查询
+        const tableBody = document.getElementById('tableBody');
+        const pagination = document.getElementById('pagination');
+        const searchBtn = document.getElementById('searchBtn');
+        const resetBtn = document.getElementById('resetBtn');
+        const editModal = document.getElementById('editModal');
+        const deleteModal = document.getElementById('deleteModal');
+        const closeEditModal = document.getElementById('closeEditModal');
+        const closeDeleteModal = document.getElementById('closeDeleteModal');
+        const saveEditBtn = document.getElementById('saveEditBtn');
+        const confirmDeleteBtn = document.getElementById('confirmDeleteBtn');
+        const cancelEditBtn = document.getElementById('cancelEditBtn');
+        const cancelDeleteBtn = document.getElementById('cancelDeleteBtn');
+        const deleteUserName = document.getElementById('deleteUserName');
+        const toast = document.getElementById('toast');
+        const logoutBtn = document.getElementById('logoutBtn');
+
+        // 初始化页面：页面加载时执行的初始化操作
+        function init() {
+            renderTable(); // 渲染表格
+            renderPagination(); // 渲染分页控件
+            bindEvents(); // 绑定事件处理函数
+        }
+
+        // 绑定事件：为页面元素添加事件监听器
+        function bindEvents() {
+            // 搜索按钮事件：执行数据过滤
+            searchBtn.addEventListener('click', handleSearch);
+
+            // 重置按钮事件：重置搜索条件，恢复原始数据
+            resetBtn.addEventListener('click', function () {
+                document.getElementById('searchForm').reset();
+                filteredData = [...mockData];
+                currentPage = 1;
+                renderTable();
+                renderPagination();
+            });
+
+            // 编辑弹窗事件：控制编辑弹窗的显示和隐藏
+            closeEditModal.addEventListener('click', () => editModal.style.display = 'none');
+            cancelEditBtn.addEventListener('click', () => editModal.style.display = 'none');
+            saveEditBtn.addEventListener('click', handleSaveEdit);
+
+            // 删除弹窗事件：控制删除确认弹窗的显示和隐藏
+            closeDeleteModal.addEventListener('click', () => deleteModal.style.display = 'none');
+            cancelDeleteBtn.addEventListener('click', () => deleteModal.style.display = 'none');
+            confirmDeleteBtn.addEventListener('click', handleDelete);
+
+            // 退出登录：模拟退出登录功能
+            logoutBtn.addEventListener('click', function (e) {
+                e.preventDefault();
+                showToast('已成功退出登录', 'success');
+                setTimeout(() => {
+                    window.location.href = '#'; // 实际项目中跳转到登录页
+                }, 1500);
+            });
+        }
+
+        // 处理搜索：根据搜索条件过滤数据
+        function handleSearch() {
+            const name = document.getElementById('name').value.trim().toLowerCase();
+            const gender = document.getElementById('gender').value;
+            const position = document.getElementById('position').value;
+
+            filteredData = mockData.filter(item => {
+                const matchesName = name ? item.name.toLowerCase().includes(name) : true;
+                const matchesGender = gender ? item.gender === parseInt(gender) : true;
+                const matchesPosition = position ? item.position === parseInt(position) : true;
+
+                return matchesName && matchesGender && matchesPosition;
+            });
+
+            currentPage = 1; // 重置到第一页
+            renderTable(); // 重新渲染表格
+            renderPagination(); // 重新渲染分页控件
+
+            if (filteredData.length === 0) {
+                showToast('没有找到匹配的数据', 'error');
+            }
+        }
+
+        // 渲染表格：根据当前页和过滤条件渲染表格数据
+        function renderTable() {
+            const startIndex = (currentPage - 1) * pageSize;
+            const endIndex = startIndex + pageSize;
+            const currentData = filteredData.slice(startIndex, endIndex);
+
+            tableBody.innerHTML = '';
+
+            if (currentData.length === 0) {
+                tableBody.innerHTML = `
+                    <tr>
+                        <td colspan="7">没有数据</td>
+                    </tr>
+                `;
+                // 没搜到数据的显示
+                return;
+            }
+
+            // 动态生成表格行
+            currentData.forEach(item => {
+                const row = document.createElement('tr');
+                row.innerHTML = `
+                    <td>${item.name}</td>
+                    <td>${genderMap[item.gender]}</td>
+                    <td><img class="avatar" src="${item.avatar}" alt="${item.name}"></td>
+                    <td>${positionMap[item.position]}</td>
+                    <td>${item.hireDate}</td>
+                    <td>${item.lastUpdate}</td>
+                    <td class="action-buttons">
+                        <button type="button" class="edit-btn" data-id="${item.id}">编辑</button>
+                        <button type="button" class="delete-btn" data-id="${item.id}">删除</button>
+                    </td>
+                `;
+                tableBody.appendChild(row);
+            });
+
+            // 为编辑和删除按钮绑定事件
+            document.querySelectorAll('.edit-btn').forEach(btn => {
+                btn.addEventListener('click', function () {
+                    const id = parseInt(this.getAttribute('data-id'));
+                    openEditModal(id);
+                });
+            });
+
+            document.querySelectorAll('.delete-btn').forEach(btn => {
+                btn.addEventListener('click', function () {
+                    const id = parseInt(this.getAttribute('data-id'));
+                    const user = mockData.find(item => item.id === id);
+                    if (user) {
+                        deleteUserName.textContent = user.name;
+                        deleteModal.dataset.id = id;
+                        deleteModal.style.display = 'block';
+                    }
+                });
+            });
+        }
+
+        // 渲染分页：根据数据量生成合适的分页控件
+        function renderPagination() {
+            const totalPages = Math.ceil(filteredData.length / pageSize);
+            pagination.innerHTML = '';
+
+            if (totalPages <= 1) return;
+
+            // 上一页按钮
+            const prevPage = document.createElement('li');
+            prevPage.innerHTML = `<a href="#" data-page="${currentPage - 1}">上一页</a>`;
+            if (currentPage === 1) {
+                prevPage.classList.add('disabled');
+                prevPage.querySelector('a').addEventListener('click', e => e.preventDefault());
+            } else {
+                prevPage.querySelector('a').addEventListener('click', function (e) {
+                    e.preventDefault();
+                    currentPage = parseInt(this.getAttribute('data-page'));
+                    renderTable();
+                    renderPagination();
+                });
+            }
+            pagination.appendChild(prevPage);
+
+            // 页码按钮（最多显示5个页码）
+            const maxPagesToShow = 5;
+            let startPage = Math.max(1, currentPage - Math.floor(maxPagesToShow / 2));
+            let endPage = startPage + maxPagesToShow - 1;
+
+            if (endPage > totalPages) {
+                endPage = totalPages;
+                startPage = Math.max(1, endPage - maxPagesToShow + 1);
+            }
+
+            for (let i = startPage; i <= endPage; i++) {
+                const pageItem = document.createElement('li');
+                pageItem.innerHTML = `<a href="#" data-page="${i}">${i}</a>`;
+
+                if (i === currentPage) {
+                    pageItem.classList.add('active');
+                    pageItem.querySelector('a').addEventListener('click', e => e.preventDefault());
+                } else {
+                    pageItem.querySelector('a').addEventListener('click', function (e) {
+                        e.preventDefault();
+                        currentPage = parseInt(this.getAttribute('data-page'));
+                        renderTable();
+                        renderPagination();
+                    });
+                }
+
+                pagination.appendChild(pageItem);
+            }
+
+            // 下一页按钮
+            const nextPage = document.createElement('li');
+            nextPage.innerHTML = `<a href="#" data-page="${currentPage + 1}">下一页</a>`;
+            if (currentPage === totalPages) {
+                nextPage.classList.add('disabled');
+                nextPage.querySelector('a').addEventListener('click', e => e.preventDefault());
+            } else {
+                nextPage.querySelector('a').addEventListener('click', function (e) {
+                    e.preventDefault();
+                    currentPage = parseInt(this.getAttribute('data-page'));
+                    renderTable();
+                    renderPagination();
+                });
+            }
+            pagination.appendChild(nextPage);
+        }
+
+        // 打开编辑弹窗：填充用户数据到编辑表单
+        function openEditModal(id) {
+            const user = mockData.find(item => item.id === id);
+            if (user) {
+                document.getElementById('editId').value = user.id;
+                document.getElementById('editName').value = user.name;
+                document.getElementById('editGender').value = user.gender;
+                document.getElementById('editPosition').value = user.position;
+                document.getElementById('editHireDate').value = user.hireDate;
+                editModal.style.display = 'block';
+            }
+        }
+
+        // 处理保存编辑：更新用户数据
+        function handleSaveEdit() {
+            const id = parseInt(document.getElementById('editId').value);
+            const name = document.getElementById('editName').value.trim();
+            const gender = parseInt(document.getElementById('editGender').value);
+            const position = parseInt(document.getElementById('editPosition').value);
+            const hireDate = document.getElementById('editHireDate').value;
+
+            if (!name || !hireDate) {
+                showToast('姓名和入职日期不能为空', 'error');
+                return;
+            }
+
+            const index = mockData.findIndex(item => item.id === id);
+            if (index !== -1) {
+                mockData[index] = {
+                    ...mockData[index],
+                    name,
+                    gender,
+                    position,
+                    hireDate,
+                    lastUpdate: new Date().toLocaleString() // 更新最后操作时间
+                };
+
+                // 更新过滤后的数据
+                const filteredIndex = filteredData.findIndex(item => item.id === id);
+                if (filteredIndex !== -1) {
+                    filteredData[filteredIndex] = mockData[index];
+                }
+
+                showToast('保存成功', 'success');
+                editModal.style.display = 'none';
+                renderTable(); // 重新渲染表格
+            }
+        }
+
+        // 处理删除：删除选中的用户
+        function handleDelete() {
+            const id = parseInt(deleteModal.dataset.id);
+            const index = mockData.findIndex(item => item.id === id);
+
+            if (index !== -1) {
+                mockData.splice(index, 1); // 从数据源中删除
+
+                // 更新过滤后的数据
+                const filteredIndex = filteredData.findIndex(item => item.id === id);
+                if (filteredIndex !== -1) {
+                    filteredData.splice(filteredIndex, 1);
+                }
+
+                // 如果删除后当前页没有数据，跳转到上一页
+                if ((currentPage - 1) * pageSize >= filteredData.length && currentPage > 1) {
+                    currentPage--;
+                }
+
+                showToast('删除成功', 'success');
+                deleteModal.style.display = 'none';
+                renderTable(); // 重新渲染表格
+                renderPagination(); // 重新渲染分页控件
+            }
+        }
+
+        // 显示提示信息：在页面顶部显示成功或错误提示
+        function showToast(message, type) {
+            toast.textContent = message;
+            toast.className = `toast show ${type}`;
+
+            setTimeout(() => {
+                toast.classList.remove('show');
+            }, 3000); // 3秒后自动消失
+        }
+
+        // 初始化页面：页面加载完成后执行
+        init();
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <title>背景位置-精确单位</title>
+    <style>
+        div {
+            width: 300px;
+            height: 300px;
+            background-color: pink;
+            background-image: url(images/logo.png);
+            background-repeat: no-repeat;
+            /* 20px 50px; x轴一定是 20  y轴一定是 50 */
+            /* background-position: 20px 50px; */
+            /* background-position: 50px 20px; */
+            background-position: 20px 30px; 
+
+        }
+        /* 语法background-position:水平距离 垂直距离;表示图片距离该元素左上角的水平方向距离为12px,垂直方向为24px。 */
+
+        
+    </style>
+</head>
+
+<body>
+    <div></div>
+</body>
+
+</html>
+
+<!-- 1、参数是方位名词 -->
+<!-- 如果指定的两个都是方位像素,则两个值前后顺序无关,比如left和top left效果一致 -->
+<!-- 如果只有一个像素值,另一个省略,则第二个默认居中对齐 -->
+

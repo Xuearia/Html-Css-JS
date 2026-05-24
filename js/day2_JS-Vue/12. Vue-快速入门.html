@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vue-快速入门</title>
+</head>
+
+<body>
+
+    <div id="app">
+        <h1>{{message}}</h1>
+        <h1>{{count}}</h1>
+        <p>{{name}}</p>
+    </div>
+
+    <div class="app2">
+<h2>{{name}}</h2>
+<h2>{{age}}</h2>
+<h2>{{height}}</h2>
+
+    </div>
+
+    <!-- ESM 模块引入 注:需要把type="module" 添加到script标签上-->
+    <script type="module">
+        import { createApp } from 'https://unpkg.com/vue@3/dist/vue.esm-browser.js';
+
+        createApp({
+            data() {
+                return {
+                    message: 'Hello Vue',
+                    count: 100,
+                    name: '楷楷'
+                }
+            }
+        }).mount('#app');
+
+
+        createApp({
+            data() {
+                return {
+                    name: 'kai',
+                    age: 18,
+                    height: 1.7
+                }
+            }
+        }).mount('.app2');
+
+
+
+        
+    </script>
+</body>
+
+</html>

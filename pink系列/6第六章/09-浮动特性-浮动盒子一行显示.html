@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <title>浮动元素特性-浮动元素一行显示</title>
+    <style>
+        div {
+            float: left;
+            width: 200px;
+            height: 200px;
+            background-color: pink;
+        }
+
+        .two {
+            background-color: purple;
+            height: 249px;
+        }
+
+        .four {
+            background-color: skyblue;
+        }
+
+        /* 1. 块级元素会独占一行，从上向下顺序排列。常用元素：div、hr、p、h1~h6、ul、ol、dl、form、table */
+        /* 2. 行内元素会按照顺序，从左到右顺序排列，碰到父元素边缘则自动换行。常用元素：span、a、i、em 等  */
+    </style>
+</head>
+
+<body>
+    <div>1</div>
+    <div class="two">2</div>
+    <div>3</div>
+    <div class="four">4</div>
+</body>
+
+</html>

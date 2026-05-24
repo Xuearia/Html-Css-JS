@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <title>CSS文本外观之文字对齐</title>
+    <style>
+        #left {
+            /* 文本默认就是左对齐,不需要记 */
+            /* text-align: left; */
+            text-align: left;
+        }
+
+
+        #center {
+            /* 本质是让h1盒子里面的文字水平居左对齐 */
+
+            /* 开发中使用的最多,重点！！！！！！！ */
+
+            /* text-align: center; */
+            text-align: center;
+        }
+
+
+        #right {
+            /* 文本右对齐,开发中很少用,了解即可 */
+            /* text-align: rght; */
+            text-align: right;
+        }
+    </style>
+</head>
+
+<body>
+    <h1 id="left">居左边对齐的标题</h1>
+    <h1 id="center">居中对齐的标题</h1>
+    <h1 id="right">居右对齐的标题</h1>
+</body>
+
+</html>

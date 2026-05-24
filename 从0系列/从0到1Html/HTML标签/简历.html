@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>个人简历</title>
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f4f4f9;
+            color: #333;
+        }
+
+        .container {
+            width: 80%;
+            margin: auto;
+            overflow: hidden;
+        }
+
+        header {
+            background: #2c3e50;
+            color: #ecf0f1;
+            padding: 20px 0;
+            text-align: center;
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: 2.5em;
+        }
+
+        header p {
+            margin: 0;
+            font-size: 1.2em;
+        }
+
+        .main {
+            float: left;
+            width: 65%;
+            padding: 20px;
+            background: #fff;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+            border-radius: 8px;
+        }
+
+        .sidebar {
+            float: right;
+            width: 30%;
+            padding: 20px;
+            background: #ecf0f1;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+            border-radius: 8px;
+        }
+
+        footer {
+            clear: both;
+            text-align: center;
+            padding: 10px;
+            background: #2c3e50;
+            color: #ecf0f1;
+            margin-top: 20px;
+        }
+
+        .section-title {
+            color: #2c3e50;
+            font-size: 1.5em;
+            margin-bottom: 10px;
+            border-bottom: 2px solid #3498db;
+            padding-bottom: 5px;
+        }
+
+        .section-content {
+            margin-left: 20px;
+            line-height: 1.6;
+        }
+
+        .section-content ul {
+            list-style-type: disc;
+            margin-left: 20px;
+        }
+
+        .section-content li {
+            margin-bottom: 5px;
+        }
+
+        .contact-info {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .contact-info p {
+            margin: 5px 0;
+        }
+
+        .skills {
+            display: flex;
+            flex-wrap: wrap;
+        }
+
+        .skill {
+            background: #3498db;
+            color: #ecf0f1;
+            padding: 5px 10px;
+            margin: 5px;
+            border-radius: 5px;
+        }
+
+        .project {
+            margin-bottom: 20px;
+        }
+
+        .project h3 {
+            color: #2c3e50;
+            margin-bottom: 5px;
+        }
+
+        .project p {
+            margin: 5px 0;
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <h1>陈正楷</h1>
+        <p>软件工程师 | 前端开发废物</p>
+    </header>
+
+    <div class="container">
+        <div class="main">
+            <div class="section">
+                <h2 class="section-title">个人简介</h2>
+                <p class="section-content">
+                    我是一名有多年摆烂经验的(业余)软件工程师，擅长前端开发，熟悉HTML、CSS和JavaScript。在多个项目中担任可有可无角色，具备良好的团队协作能力和增加问题的能力。热衷于摆烂,追求卓越。</p>
+            </div>
+
+            <div class="section">
+                <h2 class="section-title">工作经历</h2>
+                <div class="section-content">
+                    <h3>公司A - 软件工程师 (2024-至今)</h3>
+                    <ul>
+                        <li>负责多个项目的前端开发工作，优化寝室用户体验。</li>
+                        <li>与美工团队(伍家伟)紧密合作，确保前代码数据交互顺畅。</li>
+                        <li>参与项目的需求分析和技术方案设计。</li>
+                        <li>编写高质量的代码，确保代码的可维护性和可扩展性。</li>
+                        <li>领导寝室团队，提升寝室的技术水平和工作效率。</li>
+                    </ul>
+                    <h3>公司B - 实习生 (2022-2023)</h3>
+                    <ul>
+                        <li>学习参与学校前端开发，协助完成多个模块的功能实现。</li>
+                        <li>学习并应用最新的前端技，提高开发效率。</li>
+                        <li>与同学密切合作，解决项目中的技术难题。</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="section">
+                <h2 class="section-title">项目经验</h2>
+                <div class="section-content">
+                    <div class="project">
+                        <h3>项目名称：在线商城系统</h3>
+                        <p>角色：前端开发工程师</p>
+                        <p>时间：2022年1月 - 2023年2月</p>
+                        <p>描述：负责网站的前端开发，实现用户界面的动态效果和交互功能。使用React和Redux进行状态管理，优化性能和用户体验。</p>
+                        <p>技术栈：HTML5, CSS3, JavaScript, React, Redux, Node.js, MongoDB</p>
+                    </div>
+                    <div class="project">
+                        <h3>项目名称：学成在线(半成品)</h3>
+                        <p>角色：前端开发工程师</p>
+                        <p>时间：2022年7月 - 2022年8月</p>
+                        <p>描述：参与学成在线课堂系统的需求分析和设计，负责前端部分的开发和测试。使用html,js和Element UI构建响应式用户界面，实现数据可视化和报表功能。</p>
+                        <p>技术栈：HTML5, CSS3, JavaScript, Vue.js, Element UI, Node.js, MySQL</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="section">
+                <h2 class="section-title">教育背景</h2>
+                <div class="section-content">
+                    <h3>黄石野鸡大学 - 计算机应用技术 (2014-2018)</h3>
+                    <p>主修课程：数据结构、算法设计、计算机网络、操作系统等。</p>
+                    <p>毕业论文：关于陀螺仪如何甩狙的高效应用与开发</p>
+                </div>
+            </div>
+
+            <div class="section">
+                <h2 class="section-title">证书与奖项</h2>
+                <div class="section-content">
+                    <ul>
+                        <li>2024年获得全国大学生程序设计竞赛不如不参与奖</li>
+                        <li>2024年获得野鸡大学优秀毕业生称号</li>
+                        <li>2024年获得CET-0英语零级证书</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="sidebar">
+            <div class="section">
+                <h2 class="section-title">联系方式</h2>
+                <div class="contact-info">
+                    <p>电话: 188-0728-2115</p>
+                    <p>Email: czk246310@163.com</p>
+                    <p>地址: 北京市东城区长安街后山前街4号故宫博物院,太和殿</p>
+                </div>
+            </div>
+            
+
+            <div class="section">
+                <h2 class="section-title">技能</h2>
+                <div class="skills">
+                    <span class="skill">HTML/CSS</span>
+                    <span class="skill">JavaScript</span>
+                    <span class="skill">React</span>
+                    <span class="skill">Vue.js</span>
+                    <span class="skill">Node.js</span>
+                    <span class="skill">MongoDB</span>
+                    <span class="skill">MySQL</span>
+                    <span class="skill">Git</span>
+                    <span class="skill">Webpack</span>
+                    <span class="skill">Docker</span>
+                </div>
+            </div>
+
+            <div class="section">
+                <h2 class="section-title">语言能力</h2>
+                <div class="section-content">
+                    <ul>
+                        <li>中文：母语水平</li>
+                        <li>英语：辣鸡（CET-零）</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="section">
+                <h2 class="section-title">兴趣爱好</h2>
+                <div class="section-content">
+                    <ul>
+                        <li>阅读科技类书籍</li>
+                        <li>参加编程比赛</li>
+                        <li>旅行和摄影</li>
+                        <li>健身和跑步</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="section">
+                <h2 class="section-title">其他信息</h2>
+                <div class="section-content">
+                    <p>这里可以添加一些其他的信息，比如个人博客链接、GitHub账号等。</p>
+                    <ul>
+                        <li>个人博客: <a href="https://blog.csdn.net/qq_70555339/article/details/142614213?spm=1001.2014.3001.5502">https://blog.csdn.net/qq_70555339/article/details/142614213?spm=1001.2014.3001.5502</a></li>
+                        <li>GitHub: <a href="https://gitee.com/czk520/czk_-code">https://gitee.com/czk520/czk_-code</a></li>
+                    </ul>
+                </div>
+                
+            </div>
+            </div>
+            
+        </div>
+        
+        
+    </div>
+
+    <footer>
+        <p>&copy; 2024 陈正楷. All rights reserved.</p>
+    </footer>
+</body>
+
+</html>

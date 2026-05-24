@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <title>元素显示模式转换</title>
+    <style>
+        a {
+            display:block;
+            width: 150px;
+            height: 50px;
+            background-color: pink;
+            /* 将行内元素转化成块元素 */
+        }
+        div{
+            width: 150px;
+            height: 50px;
+            display: inline;
+            background-color: crimson;
+             /* 将div块内元素转化成行元素 */
+        }
+        span{
+            width: 150px;
+            height: 50px;
+            display: inline-block;
+            /* 将行内元素转换为行内块元素 */
+            background-color: gold;
+        }
+    </style>
+</head>
+
+<body>
+    <a href="#">金星阿姨</a>
+    <a href="#">金星阿姨</a>
+    <div>我是块级元素</div>
+    <div>我是块级元素</div>
+    <span>行内元素转换为行内块元素</span>
+    <span>行内元素转换为行内块元素</span>
+</body>
+
+</html>

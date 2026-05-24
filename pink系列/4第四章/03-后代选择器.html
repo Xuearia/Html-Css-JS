@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        /* 我想要把ol里面的小li选出来改为pink */
+        ol li {
+            color: pink;
+        }
+
+        /* 后代选择器,li生效。ol是li的爸爸,爸爸改变儿子的颜色 */
+
+        ol li a {
+            color: red;
+        }
+
+        /* ol爷爷让爸爸li给孙子a改颜色 */
+        .love1 li {
+            color: yellow;
+        }
+
+        .love1 li a {
+            color: green;
+            text-decoration: none;
+        }
+    </style>
+</head>
+
+<body>
+    <ol>
+        变态写法
+        <li>我是ol 的孩子</li>
+        <li>我是ol 的孩子</li>
+        <li>我是ol 的孩子</li>
+        <li><a href="#">我是孙子</a></li>
+    </ol>
+    <ul>
+        <li>我是ul 的孩子</li>
+        <li>我是ul 的孩子</li>
+        <li>我是ul 的孩子</li>
+        <li><a href="#">不会变化的</a></li>
+    </ul>
+    <ul class="love1">
+        <li>我是ul 的孩子</li>
+        <li>我是ul 的孩子</li>
+        <li>我是ul 的孩子</li>
+        <li><a href="#">不会变化的</a></li>
+        <li><a href="#">不会变化的</a></li>
+        <li><a href="#">不会变化的</a></li>
+        <li><a href="#">不会变化的</a></li>
+    </ul>
+
+</body>
+
+</html>

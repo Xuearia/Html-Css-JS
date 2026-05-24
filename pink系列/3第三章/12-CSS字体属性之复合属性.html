@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=di, initial-scale=1.0">
+    <title>Document</title>
+
+    <style>
+        /* 想要div文字变倾斜 加粗 字号设置为16像素 并且 是微软雅黑 */
+        div {
+            /* font-style: italic;
+            font-weight: 700;
+            font-size: 16px;
+            font-family: "微软雅黑"; */
+            font: italic 700 16px "微软雅黑";
+
+            /* 复合属性: 简写的方式  节约代码 */
+            /* 格式：font: font-style  font-weight  font-size/line-height  font-family; */
+            /* 对应代码：font: italic 700 16px 'Microsoft yahei'; */
+
+           /* 1. 这个font复合属性,必须按照上面的格式写,不能更换顺序,不然根本无法运行,而且每个属性必须用空格隔开 */
+           /* 2.不需要设置的属性可以省略(取默认值),但必须保留font-size(字体大小)和font-family(字体风格)属性,否则font复合属性将不会生效 */
+        }
+    </style>
+</head>
+
+<body>
+    <div>三生三世十里桃花,一心一意百行代码</div>
+</body>
+
+</html>

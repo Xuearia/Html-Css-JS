@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>浮动-产品布局</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+    }
+li{
+    float: left;
+list-style: none;
+display: block;
+width: 234px;
+height: 300px;
+background-color: #ffa500;
+margin: 0 14px 14px 0;
+}
+
+.box{
+width: 1226px;
+height: 628px;
+margin: 50px auto;
+/* background-color: pink; */
+}
+
+.left{
+width: 234px;
+height: 614px;
+background-color: #87ceeb;
+float: left;
+}
+
+.right{
+width: 978px;
+height: 628px;
+float: right;
+/* background-color: chartreuse; */
+}
+
+li:nth-child(4n){
+margin-right: 0;
+}
+
+li:nth-last-child(-n-3){
+margin-bottom:0 ;
+}
+  </style>
+</head>
+<body>
+  <!-- 版心：左右，右面：8个产品 → 8个 li -->
+  <div class="box">
+    <div class="left"></div>
+    <div class="right">
+      <ul>
+        <li></li>
+        <li></li>
+        <li></li>
+        <li></li>
+        <li></li>
+        <li></li>
+        <li></li>
+        <li></li>
+      </ul>
+    </div>
+  </div>
+</body>
+</html>

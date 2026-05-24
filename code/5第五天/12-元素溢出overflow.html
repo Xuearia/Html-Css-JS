@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>元素溢出</title>
+    <style>
+        /* overflow 作用溢出元素内容的显示方式 */
+        div {
+            width: 200px;
+            height: 200px;
+            background-color: pink;
+            margin-left: 20px;
+            display: inline-block;
+            /* overflow: scroll; */
+
+            /* overflow: auto; */
+        }
+
+        .box1 {
+            overflow: hidden;/*溢出隐藏*/
+        }
+
+        .box2 {
+            overflow: scroll;/*滚动溢出 无论是否溢出 都显示滚动条位置*/
+        }
+
+        .box3 {
+            overflow: auto;/*滚动溢出 溢出显示滚动条位置 ，不溢出则不显示*/
+        }
+    </style>
+</head>
+
+<body>
+    <div class="box1">
+        溢出隐藏元素溢出隐藏元素溢出隐藏元素溢出隐藏元素溢出隐藏元素溢出隐藏元素溢出隐藏元素溢出隐藏元素溢出隐藏元素溢出隐藏元素溢出隐藏元素溢出隐藏元素溢出隐藏元素溢出隐藏元素溢出隐藏元素溢出隐藏元素溢出隐藏元素溢出隐藏元素溢出隐藏元素溢出隐藏元素
+    </div>
+    <div class="box2">
+        不溢出也显示不溢出也显示不溢出也显示不溢出也显示不溢出也显示不溢出也显示不溢出也显示不溢出也显示不溢出也显示不溢出也显示不溢出也显示不溢出也显示不溢出也显示不溢出也显示不溢出也显示不溢出也显示不溢出也显示不溢出也显示不溢出也显示不溢出也显示
+    </div>
+    <div class="box3">
+        溢出才显示溢出才显示溢出才显示溢出才显示溢出才显示溢出才显示溢出才显示溢出才显示溢出才显示溢出才显示溢出才显示溢出才显示溢出才显示溢出才显示溢出才显示溢出才显示溢出才显示溢出才显示溢出才显示溢出才显示溢出才显示溢出才显示溢出才显示溢出才显示
+    </div>
+</body>
+
+</html>
